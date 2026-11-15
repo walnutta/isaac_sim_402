@@ -1,17 +1,13 @@
-# Experiment instruction: Prepare 100 mL of 0.1 M NaCl
+# Prepare nominal 100 mL of 0.1 M NaCl (simulation)
 
-**Goal:** Prepare a nominal 100 mL aqueous sodium chloride solution at 0.1 mol/L in the simulated lab, then clean up.
+Target salt mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g.
 
-**Chemical calculations:** amount = 0.1 mol/L × 0.100 L = 0.0100 mol. Using NaCl molar mass 58.44 g/mol, desired NaCl mass = **0.5844 g**.
+1. Bring the beaker, cylinder, rod and water bottle to individual workbench slots.
+2. Bring NaCl to the balance reagent pad. Put the weigh boat on the balance pan, tare, and symbolically dispense 0.5844 g.
+3. Carry the boat to its workbench slot and transfer its salt to the beaker.
+4. Measure 80 mL water into the cylinder, pour into the beaker, and stir to a symbolic dissolved state.
+5. Add water using an abstract final-solution-volume measurement to reach 100 mL, then stir again. This is not inferred from a beaker reading or from adding 100 mL water.
+6. Verify modeled mass, final volume and mixing; record the result before cleanup.
+7. Dispose of the empty boat. Carry the beaker to the sink and symbolically discard the recorded solution, rinse, and return it. Rinse and return the cylinder and rod. Return bottles and robot to their starting locations.
 
-## Procedure
-
-1. From the defined robot starting position in front of the sample-preparation workbench, locate and collect a clean beaker, graduated cylinder and stirring rod from the glassware cabinet.
-2. Collect NaCl and distilled water from the chemical storage shelf.
-3. Move a weigh boat to the balance at the instrument station, tare the balance, and measure 0.5844 g NaCl. Transfer NaCl into the beaker.
-4. Use the graduated cylinder to measure water. Add water to the beaker and stir with the rod until the NaCl dissolves. Adjust to a **final volume** of 100 mL; simply adding 100 mL of water is not strictly equivalent to preparing 100 mL of solution.
-5. Record that the target concentration is 0.1 mol/L, subject to the simulation's measurement model. The demo can track mass, final volume and mixing status symbolically (not via CFD).
-6. Dispose of the used weigh boat in the waste bin. Transfer glassware to the cleaning station, perform a simulated rinse, and return it to the cabinet. Return the NaCl and water bottles to storage.
-7. Return the robot to the defined start position and record success/failure for each action.
-
-**Safety/modeling note:** This is a simulation, not an operational wet-lab protocol. The first version abstracts weighing, pouring, stirring and cleaning as validated, state-based robot skills. No actual liquid physics or chemistry is implemented offline.
+All chemistry, dispensing, volume adjustment and cleaning are symbolic. Internal one-arm grasp/use/release motions are omitted. Storage is open and bottles are uncapped. No liquid, powder, dissolution or physical motion is validated. Sink disposal is a simulation policy only. The result is recorded rather than retained in a sample vessel.

@@ -100,7 +100,13 @@
         -3.5,
         -3.2,
         0.0
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      },
+      "geometry": "table"
     },
     {
       "id": "glassware_cabinet",
@@ -120,7 +126,14 @@
         -3.95,
         -2.0,
         0.0
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      },
+      "geometry": "open_shelf",
+      "shelf_top_m": 1.1
     },
     {
       "id": "chemical_shelf",
@@ -140,7 +153,14 @@
         -3.5,
         3.7,
         0.0
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      },
+      "geometry": "open_shelf",
+      "shelf_top_m": 1.1
     },
     {
       "id": "nacl_bottle",
@@ -156,7 +176,15 @@
         0.16,
         0.3
       ],
-      "portable": true
+      "portable": true,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.5,
+        "restitution": 0.0,
+        "mass_kg": 0.15
+      },
+      "initial_station": "chemical_shelf",
+      "support": "chemical_shelf"
     },
     {
       "id": "water_bottle",
@@ -165,14 +193,22 @@
       "position": [
         -4.7,
         4.2,
-        1.25
+        1.2750000000000001
       ],
       "size": [
         0.18,
         0.18,
         0.35
       ],
-      "portable": true
+      "portable": true,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.5,
+        "restitution": 0.0,
+        "mass_kg": 0.15
+      },
+      "initial_station": "chemical_shelf",
+      "support": "chemical_shelf"
     },
     {
       "id": "balance_station",
@@ -192,7 +228,13 @@
         3.5,
         2.5,
         0.0
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      },
+      "geometry": "table"
     },
     {
       "id": "balance",
@@ -201,13 +243,20 @@
       "position": [
         3.5,
         3.7,
-        0.95
+        0.97
       ],
       "size": [
         0.35,
         0.35,
         0.14
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      },
+      "support": "balance_station",
+      "initial_station": "balance_station"
     },
     {
       "id": "sink_station",
@@ -227,7 +276,12 @@
         3.65,
         -3.0,
         0.0
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      }
     },
     {
       "id": "waste_bin",
@@ -247,7 +301,12 @@
         3.7,
         -1.7,
         0.0
-      ]
+      ],
+      "physics": {
+        "body": "static",
+        "friction": 0.5,
+        "restitution": 0.0
+      }
     },
     {
       "id": "beaker",
@@ -256,14 +315,22 @@
       "position": [
         -5.05,
         -2.4,
-        1.3
+        1.175
       ],
       "size": [
         0.1,
         0.1,
         0.15
       ],
-      "portable": true
+      "portable": true,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.5,
+        "restitution": 0.0,
+        "mass_kg": 0.15
+      },
+      "initial_station": "glassware_cabinet",
+      "support": "glassware_cabinet"
     },
     {
       "id": "graduated_cylinder",
@@ -272,14 +339,22 @@
       "position": [
         -5.05,
         -2.0,
-        1.3
+        1.225
       ],
       "size": [
         0.07,
         0.07,
         0.25
       ],
-      "portable": true
+      "portable": true,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.5,
+        "restitution": 0.0,
+        "mass_kg": 0.15
+      },
+      "initial_station": "glassware_cabinet",
+      "support": "glassware_cabinet"
     },
     {
       "id": "stirring_rod",
@@ -288,14 +363,22 @@
       "position": [
         -5.05,
         -1.6,
-        1.3
+        1.2100000000000002
       ],
       "size": [
         0.025,
         0.025,
         0.22
       ],
-      "portable": true
+      "portable": true,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.5,
+        "restitution": 0.0,
+        "mass_kg": 0.05
+      },
+      "initial_station": "glassware_cabinet",
+      "support": "glassware_cabinet"
     },
     {
       "id": "weigh_boat",
@@ -304,14 +387,22 @@
       "position": [
         3.25,
         3.6,
-        1.01
+        0.9125
       ],
       "size": [
         0.15,
         0.15,
         0.025
       ],
-      "portable": true
+      "portable": true,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.5,
+        "restitution": 0.0,
+        "mass_kg": 0.15
+      },
+      "initial_station": "balance_station",
+      "support": "balance_station"
     }
   ],
   "waypoints": {
@@ -372,5 +463,95 @@
       "yaw_deg": 0
     }
   },
-  "route_notes": "Open central cross aisles are intentionally left unobstructed. No interior wall obstacles in the prototype; zone boundaries are functional labels, not physical partitions. Robot footprint, reach and collision clearance must be checked in Isaac Sim."
+  "route_notes": "Open central cross aisles are intentionally left unobstructed. No interior wall obstacles in the prototype; zone boundaries are functional labels, not physical partitions. Robot footprint, reach and collision clearance must be checked in Isaac Sim.",
+  "schema_version": 2,
+  "wall_thickness_m": 0.1,
+  "modeling": {
+    "physics_validated": false,
+    "chemistry": "symbolic",
+    "storage": "open shelves; doors and caps omitted",
+    "dispensing": "symbolic metered dispensers; no powder or fluid simulation"
+  },
+  "placement_slots": {
+    "workbench_beaker": {
+      "station": "workbench",
+      "support": "workbench",
+      "object": "beaker",
+      "position": [
+        -4.6,
+        -4.4,
+        0.975
+      ]
+    },
+    "workbench_graduated_cylinder": {
+      "station": "workbench",
+      "support": "workbench",
+      "object": "graduated_cylinder",
+      "position": [
+        -4.18,
+        -4.4,
+        1.025
+      ]
+    },
+    "workbench_stirring_rod": {
+      "station": "workbench",
+      "support": "workbench",
+      "object": "stirring_rod",
+      "position": [
+        -3.76,
+        -4.4,
+        1.01
+      ]
+    },
+    "workbench_nacl_bottle": {
+      "station": "workbench",
+      "support": "workbench",
+      "object": "nacl_bottle",
+      "position": [
+        -3.34,
+        -4.4,
+        1.05
+      ]
+    },
+    "workbench_water_bottle": {
+      "station": "workbench",
+      "support": "workbench",
+      "object": "water_bottle",
+      "position": [
+        -2.92,
+        -4.4,
+        1.075
+      ]
+    },
+    "workbench_weigh_boat": {
+      "station": "workbench",
+      "support": "workbench",
+      "object": "weigh_boat",
+      "position": [
+        -2.4999999999999996,
+        -4.4,
+        0.9125
+      ]
+    },
+    "balance_pan": {
+      "station": "balance_station",
+      "support": "balance",
+      "object": "weigh_boat",
+      "position": [
+        3.5,
+        3.7,
+        1.0525
+      ]
+    },
+    "reagent_pad": {
+      "station": "balance_station",
+      "support": "balance_station",
+      "object": "nacl_bottle",
+      "position": [
+        2.8,
+        3.7,
+        1.05
+      ]
+    }
+  }
 }

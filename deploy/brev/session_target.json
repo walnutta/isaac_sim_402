@@ -1,0 +1,14 @@
+{
+  "provider": "NVIDIA Brev",
+  "mode": "official Isaac Launchable trial",
+  "duration_limit_hours": 2,
+  "backup_at_minutes": 100,
+  "runtime_version_documented": "6.0.1",
+  "runtime_version_observed": null,
+  "instance_id": null,
+  "hourly_price_observed": null,
+  "deployed": false,
+  "automatic_shutdown_configured": false,
+  "original_project_target": "configs/simulation_target.json",
+  "note": "Brev trial targets documented 6.0.1; previous robot research used 6.2. Recheck assets and APIs on the actual runtime."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "robot_id": "ridgeback_franka",
+  "catalog_verified": true,
+  "asset_loaded": false,
+  "controllers_validated": false,
+  "physics_validated": false,
+  "asset": {
+    "root": null,
+    "root_meaning": "Configured Isaac Sim asset root resolved on target installation",
+    "relative_path": "Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd",
+    "variant": "standard PhysX USD; not Robots_Multiphysics",
+    "catalog_counts": {
+      "joints": 18,
+      "links": 19,
+      "dofs": 12
+    },
+    "source": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/assets/usd_assets_robots_mobile_manipulator.html"
+  },
+  "stage_prim_path": "/World/Robot",
+  "start_pose_reference": "configs/robot_start.json",
+  "measure_from_loaded_asset": {
+    "articulation_root_path": null,
+    "base_link_path": null,
+    "arm_joint_names": null,
+    "wheel_joint_names": null,
+    "finger_joint_names": null,
+    "end_effector_path": null,
+    "footprint_xy_m": null,
+    "arm_mount_transform": null,
+    "gripper_max_opening_m": null,
+    "joint_limits": null,
+    "home_joint_positions_rad": null,
+    "transport_joint_positions_rad": null,
+    "spawn_height_m": null
+  },
+  "control_plan": {
+    "base": "Inspect wheel geometry and joint types before selecting and configuring a mobile-base controller",
+    "arm": "Test joint control first, then configure a 6.2-compatible IK/motion planner with the arm mounting transform",
+    "gripper": "Inspect finger drives and limits; verify opening, closing and stable grasp",
+    "ros2_required_for_first_milestone": false,
+    "teleportation_counts_as_navigation": false
+  },
+  "first_manipulation_target": "Small test block sized after measuring gripper opening, rather than current bottle proxies",
+  "known_risks": [
+    "Bottle proxies are 0.16-0.18 m wide; grasp compatibility unresolved",
+    "Whole-body collision checking must include base, arm and carried object",
+    "Catalog counts are metadata, not a validated controller joint mapping"
+  ],
+  "controller_sources": [
+    "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/robot_simulation/articulation_controller.html",
+    "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/robot_simulation/mobile_robot_controllers.html",
+    "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/migration_guides/isaac_sim_6_0/robot_motion_to_experimental_motion_generation.html"
+  ],
+  "catalog_isaac_sim_version": "6.2.0",
+  "target_isaac_sim_version": "6.0.1",
+  "target_catalog_verified": false
+}

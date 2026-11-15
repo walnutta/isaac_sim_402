@@ -1,5 +1,5 @@
 {
-  "robot_asset": "Ridgeback Franka (candidate; USD asset path to be verified in installed Isaac Sim version)",
+  "robot_asset": "Ridgeback Franka (6.2 catalog research only; verify in Brev trial runtime)",
   "frame": "world",
   "position_m": [
     -3.5,
@@ -11,5 +11,6 @@
     "roll_deg": 0,
     "pitch_deg": 0
   },
-  "notes": "Candidate base pose. Z offset, arm joint state and actual reach are not validated."
+  "notes": "Candidate base pose. Z offset, arm joint state and actual reach are not validated.",
+  "robot_spec_reference": "configs/robot_spec.json"
 }

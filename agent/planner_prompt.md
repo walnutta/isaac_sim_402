@@ -1,14 +1,7 @@
-# Planner contract (for a future MLLM)
+# Planner contract for a future MLLM
 
-You are planning actions for a simulated robot in a chemistry lab. You receive (1) screenshot(s), (2) `configs/lab_layout.json`, (3) `configs/robot_start.json`, and (4) supported skill definitions. Return JSON only using schema in `plans/nacl_plan.json`.
+Receive scene screenshots, lab_layout.json, robot_start.json and the implemented skill contract in scripts/mock_execute.py. Return a JSON plan with schema_version 2 and an actions array. Every action needs a unique id and a skill with all fields required by FIELDS in mock_execute.py. plans/nacl_plan.json is the baseline example, not a formal JSON Schema.
 
-Allowed skills: `navigate`, `pick`, `place`, `weigh`, `transfer`, `measure`, `pour`, `stir`, `verify_solution`, `dispose`, `rinse`, `return`.
+Only use configured object IDs, navigation waypoints and compatible placement slots. Transport objects explicitly between stations. Carry at most one item. Tare the weigh boat on the balance pan before metered symbolic salt dispensing. Model final solution volume separately from measured water. Verify and record the result before simulated solution disposal and cleanup. Return reusable objects clean to their initial stations, dispose of the empty weigh boat, and return the robot to its start.
 
-Constraints:
-- Use only identifiers from the scene object list and waypoints.
-- The robot can carry at most one object at a time in the initial prototype.
-- Navigate to a valid interaction waypoint before grasping or interacting.
-- Do not invent gripper poses, trajectories, or executable Isaac Sim API calls; those must come from skills.
-- Include clean-up and final return to the robot starting pose.
-- Report uncertainty where the image and object list disagree. Do not claim a task is physically feasible just because it appears in the plan.
-- Record any proposed changes to the plan for analysis.
+Weigh, measure, transfer, pour, stir and adjust_volume are symbolic macros with internal manipulation omitted. Never invent robot trajectories or claim physical feasibility. Bottle caps, liquid physics and powder dispensing are outside this baseline. Flag conflicts with screenshots. Generated plans must pass offline validation before any simulator execution. Preserve original and repaired plans separately for evaluation.

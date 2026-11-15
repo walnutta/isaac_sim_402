@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "provider": "NVIDIA Brev",
+  "deployment": "official Isaac Launchable",
+  "isaac_sim_version": "6.0.1",
+  "version_status": "Documented by Launchable; actual runtime must be recorded in deploy/brev/session_target.json",
+  "platform": "linux-x86_64",
+  "physics_backend": "PhysX",
+  "remote_viewing": "Launchable browser Kit App Streaming",
+  "instance_id": null,
+  "gpu_model": null,
+  "container_digest": null,
+  "deployment_reference": "deploy/brev/README.md",
+  "session_reference": "deploy/brev/session_target.json",
+  "sources": [
+    "https://github.com/isaac-sim/isaac-launchable"
+  ],
+  "notes": [
+    "No cloud resources provisioned by this project",
+    "Use the preconfigured Launchable; no custom Docker build required",
+    "Robot catalog research used 6.2.0 and must be rechecked in the trial runtime"
+  ]
+}
