@@ -1,0 +1,376 @@
+{
+  "title": "NaCl Laboratory / Honors Option",
+  "units": "meters",
+  "coordinate_frame": "world (x=east, y=north, z=up)",
+  "dimensions_m": {
+    "x": 12.0,
+    "y": 13.0,
+    "height": 3.2
+  },
+  "area_m2": 156.0,
+  "area_ft2_approx": 1679.2,
+  "bounds_m": {
+    "x": [
+      -6,
+      6
+    ],
+    "y": [
+      -6.5,
+      6.5
+    ]
+  },
+  "areas": [
+    {
+      "id": "chemical_storage",
+      "label": "Chemical Storage Area",
+      "bounds_xy": [
+        [
+          -5.7,
+          0.4
+        ],
+        [
+          -0.5,
+          5.9
+        ]
+      ],
+      "purpose": "Store NaCl and distilled water"
+    },
+    {
+      "id": "instrument_area",
+      "label": "Instrument Area",
+      "bounds_xy": [
+        [
+          0.5,
+          0.4
+        ],
+        [
+          5.7,
+          5.9
+        ]
+      ],
+      "purpose": "Analytical balance and measuring devices"
+    },
+    {
+      "id": "sample_preparation",
+      "label": "Sample Preparation Area",
+      "bounds_xy": [
+        [
+          -5.7,
+          -5.9
+        ],
+        [
+          -0.5,
+          -0.4
+        ]
+      ],
+      "purpose": "Mixing and stirring at workbench"
+    },
+    {
+      "id": "waste_handling",
+      "label": "Waste Handling and Cleaning Area",
+      "bounds_xy": [
+        [
+          0.5,
+          -5.9
+        ],
+        [
+          5.7,
+          -0.4
+        ]
+      ],
+      "purpose": "Dispose of weigh boat; rinse/return glassware"
+    }
+  ],
+  "objects": [
+    {
+      "id": "workbench",
+      "area": "sample_preparation",
+      "kind": "workbench",
+      "position": [
+        -3.5,
+        -4.4,
+        0.45
+      ],
+      "size": [
+        3.0,
+        0.9,
+        0.9
+      ],
+      "interaction_pose": [
+        -3.5,
+        -3.2,
+        0.0
+      ]
+    },
+    {
+      "id": "glassware_cabinet",
+      "area": "sample_preparation",
+      "kind": "cabinet",
+      "position": [
+        -5.05,
+        -2.0,
+        0.95
+      ],
+      "size": [
+        0.8,
+        1.5,
+        1.9
+      ],
+      "interaction_pose": [
+        -3.95,
+        -2.0,
+        0.0
+      ]
+    },
+    {
+      "id": "chemical_shelf",
+      "area": "chemical_storage",
+      "kind": "shelf",
+      "position": [
+        -4.7,
+        3.7,
+        1.0
+      ],
+      "size": [
+        0.8,
+        2.5,
+        2.0
+      ],
+      "interaction_pose": [
+        -3.5,
+        3.7,
+        0.0
+      ]
+    },
+    {
+      "id": "nacl_bottle",
+      "area": "chemical_storage",
+      "kind": "bottle",
+      "position": [
+        -4.7,
+        3.0,
+        1.25
+      ],
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "portable": true
+    },
+    {
+      "id": "water_bottle",
+      "area": "chemical_storage",
+      "kind": "bottle",
+      "position": [
+        -4.7,
+        4.2,
+        1.25
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.35
+      ],
+      "portable": true
+    },
+    {
+      "id": "balance_station",
+      "area": "instrument_area",
+      "kind": "table",
+      "position": [
+        3.5,
+        3.7,
+        0.45
+      ],
+      "size": [
+        2.2,
+        0.9,
+        0.9
+      ],
+      "interaction_pose": [
+        3.5,
+        2.5,
+        0.0
+      ]
+    },
+    {
+      "id": "balance",
+      "area": "instrument_area",
+      "kind": "balance",
+      "position": [
+        3.5,
+        3.7,
+        0.95
+      ],
+      "size": [
+        0.35,
+        0.35,
+        0.14
+      ]
+    },
+    {
+      "id": "sink_station",
+      "area": "waste_handling",
+      "kind": "sink",
+      "position": [
+        3.65,
+        -4.2,
+        0.45
+      ],
+      "size": [
+        1.7,
+        0.9,
+        0.9
+      ],
+      "interaction_pose": [
+        3.65,
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "id": "waste_bin",
+      "area": "waste_handling",
+      "kind": "bin",
+      "position": [
+        4.7,
+        -1.7,
+        0.45
+      ],
+      "size": [
+        0.55,
+        0.55,
+        0.9
+      ],
+      "interaction_pose": [
+        3.7,
+        -1.7,
+        0.0
+      ]
+    },
+    {
+      "id": "beaker",
+      "area": "sample_preparation",
+      "kind": "glassware",
+      "position": [
+        -5.05,
+        -2.4,
+        1.3
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.15
+      ],
+      "portable": true
+    },
+    {
+      "id": "graduated_cylinder",
+      "area": "sample_preparation",
+      "kind": "glassware",
+      "position": [
+        -5.05,
+        -2.0,
+        1.3
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.25
+      ],
+      "portable": true
+    },
+    {
+      "id": "stirring_rod",
+      "area": "sample_preparation",
+      "kind": "glassware",
+      "position": [
+        -5.05,
+        -1.6,
+        1.3
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.22
+      ],
+      "portable": true
+    },
+    {
+      "id": "weigh_boat",
+      "area": "instrument_area",
+      "kind": "consumable",
+      "position": [
+        3.25,
+        3.6,
+        1.01
+      ],
+      "size": [
+        0.15,
+        0.15,
+        0.025
+      ],
+      "portable": true
+    }
+  ],
+  "waypoints": {
+    "robot_start": {
+      "xyz": [
+        -3.5,
+        -3.2,
+        0.0
+      ],
+      "yaw_deg": -90
+    },
+    "workbench": {
+      "xyz": [
+        -3.5,
+        -3.2,
+        0.0
+      ],
+      "yaw_deg": -90
+    },
+    "glassware_cabinet": {
+      "xyz": [
+        -3.95,
+        -2.0,
+        0.0
+      ],
+      "yaw_deg": 180
+    },
+    "chemical_shelf": {
+      "xyz": [
+        -3.5,
+        3.7,
+        0.0
+      ],
+      "yaw_deg": 180
+    },
+    "balance_station": {
+      "xyz": [
+        3.5,
+        2.5,
+        0.0
+      ],
+      "yaw_deg": 90
+    },
+    "sink_station": {
+      "xyz": [
+        3.65,
+        -3.0,
+        0.0
+      ],
+      "yaw_deg": -90
+    },
+    "waste_bin": {
+      "xyz": [
+        3.7,
+        -1.7,
+        0.0
+      ],
+      "yaw_deg": 0
+    }
+  },
+  "route_notes": "Open central cross aisles are intentionally left unobstructed. No interior wall obstacles in the prototype; zone boundaries are functional labels, not physical partitions. Robot footprint, reach and collision clearance must be checked in Isaac Sim."
+}

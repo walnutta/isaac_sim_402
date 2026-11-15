@@ -1,0 +1,92 @@
+[
+  {
+    "id": "workbench",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "glassware_cabinet",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "chemical_shelf",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "nacl_bottle",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "water_bottle",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "balance_station",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "balance",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "sink_station",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "waste_bin",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "beaker",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "graduated_cylinder",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "stirring_rod",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "weigh_boat",
+    "source": "procedural proxy",
+    "ready_for_simulation": false,
+    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+  },
+  {
+    "id": "ridgeback_franka",
+    "source": "Isaac Sim robot catalog, asset path unverified",
+    "ready_for_simulation": false,
+    "notes": "Requires robot loading, articulation control, navigation and grasp testing"
+  },
+  {
+    "id": "lab_floor_walls",
+    "source": "procedural USD generator",
+    "ready_for_simulation": false,
+    "notes": "Static collisions to verify"
+  }
+]

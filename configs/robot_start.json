@@ -1,0 +1,15 @@
+{
+  "robot_asset": "Ridgeback Franka (candidate; USD asset path to be verified in installed Isaac Sim version)",
+  "frame": "world",
+  "position_m": [
+    -3.5,
+    -3.2,
+    0.0
+  ],
+  "orientation": {
+    "yaw_deg": -90,
+    "roll_deg": 0,
+    "pitch_deg": 0
+  },
+  "notes": "Candidate base pose. Z offset, arm joint state and actual reach are not validated."
+}

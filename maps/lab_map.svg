@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="870" viewBox="0 0 980 870">
+<style>text{font:17px Arial,sans-serif;fill:#243241}.title{font:bold 29px Arial,sans-serif}.h{font:bold 20px Arial,sans-serif}.note{font:14px Arial,sans-serif}.wall{stroke:#273c52;stroke-width:5;fill:none}.station{fill:#879eb5;stroke:#445a70;stroke-width:2}.path{stroke:#2966bc;stroke-width:4;stroke-dasharray:9 8;fill:none}</style>
+<rect width="980" height="870" fill="#fff"/><text x="70" y="48" class="title">Chemistry Laboratory — Proposed Offline Map</text><text x="70" y="76" class="note">12 m x 13 m = 156 m² (~1,679 ft²). North ↑. Conceptual waypoints; not validated for robot reach.</text>
+<rect x="70" y="110" width="720" height="680" fill="#f5f6f8"/>
+<rect x="78" y="118" width="315" height="295" fill="#dce8f8"/><rect x="467" y="118" width="315" height="295" fill="#e9e2f7"/>
+<rect x="78" y="487" width="315" height="295" fill="#ddefe2"/><rect x="467" y="487" width="315" height="295" fill="#f8e6db"/>
+<rect x="70" y="110" width="720" height="680" class="wall"/>
+<text x="108" y="158" class="h">Chemical storage</text><text x="503" y="158" class="h">Instrument area</text>
+<text x="102" y="527" class="h">Sample preparation</text><text x="500" y="527" class="h">Waste + cleaning</text>
+<rect x="100" y="205" width="55" height="130" class="station"/><text x="173" y="259">Chemical shelf</text>
+<rect x="580" y="230" width="133" height="57" class="station"/><text x="590" y="268" class="note">Balance table</text>
+<rect x="100" y="620" width="178" height="50" class="station"/><text x="130" y="654" class="note">Workbench</text>
+<rect x="101" y="537" width="53" height="58" class="station"/><text x="167" y="571" class="note">Glassware cabinet</text>
+<rect x="573" y="623" width="125" height="50" class="station"/><text x="600" y="654" class="note">Sink</text>
+<rect x="709" y="555" width="44" height="45" rx="6" class="station"/><text x="706" y="619" class="note">Bin</text>
+<path class="path" d="M 210 587 L 340 587 L 430 440 L 260 360 L 260 260 M 430 440 L 630 360 L 630 310 M 430 440 L 640 565 L 640 611"/>
+<circle cx="210" cy="587" r="11" fill="#2966bc"/><text x="229" y="608" class="note">Start</text>
+<text x="810" y="155" class="note">N</text><path d="M824 205 v-39 l-8 12 m8-12 l8 12" stroke="#243241" stroke-width="3" fill="none"/>
+<text x="72" y="825" class="note">Zones represent functional areas. Open circulation paths; furniture arrangement and collision clearance require simulation tests.</text>
+</svg>
