@@ -1,0 +1,35 @@
+{
+  "run": "20261211T211438Z",
+  "model": "claude-opus-5-5",
+  "images": 5,
+  "first_pass_success": true,
+  "first_pass_feasible_prefix": "13/13",
+  "repair_rounds_used": 0,
+  "final_success": true,
+  "final_feasible_prefix": "13/13",
+  "raw_actions": 13,
+  "final_actions": 13,
+  "unchanged_actions": 13,
+  "plan_quality_fraction": 1.0,
+  "edits": {
+    "replaced": 0,
+    "deleted": 0,
+    "inserted": 0
+  },
+  "history": [
+    {
+      "round": 0,
+      "success": true,
+      "completed_actions": 13,
+      "total_actions": 13,
+      "error": null
+    }
+  ],
+  "usage": [
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 8445,
+      "output_tokens": 1803
+    }
+  ]
+}

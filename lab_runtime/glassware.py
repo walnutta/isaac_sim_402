@@ -13,8 +13,8 @@ def content_geometry(kind,volume_ml):
     """Visual level follows the same interior cross-section as the graduations."""
     if kind not in ('beaker','graduated_cylinder'): raise ValueError('Unknown vessel')
     if not math.isfinite(volume_ml) or volume_ml<0: raise ValueError('Invalid visual volume')
-    inner=.027 if kind=='beaker' else .016
-    bottom=-.072 if kind=='beaker' else -.115
+    inner=.027 if kind=='beaker' else .022
+    bottom=-.072 if kind=='beaker' else -.065
     height=volume_ml*1e-6/(math.pi*inner*inner)
     return inner-.0003,bottom,height
 
@@ -65,7 +65,7 @@ def create_vessel(path,kind):
     contact=UsdShade.Material.Define(stage,'/Glassware/Materials/Contact')
     physics=UsdPhysics.MaterialAPI.Apply(contact.GetPrim())
     physics.CreateStaticFrictionAttr(1.2); physics.CreateDynamicFrictionAttr(1.0); physics.CreateRestitutionAttr(0)
-    radius,height,thickness={'beaker':(.03,.15,.003),'salt_jar':(.025,.07,.003)}.get(kind,(.018,.25,.002))
+    radius,height,thickness={'beaker':(.03,.15,.003),'salt_jar':(.025,.07,.003)}.get(kind,(.024,.15,.002))  # cylinder: 15 cm so the 22 cm rod can reach in (rim 1.05 m)
     bottom=-height/2 + (.008 if kind=='graduated_cylinder' else 0)
     top=height/2; inner=radius-thickness; count=64
     points=[]

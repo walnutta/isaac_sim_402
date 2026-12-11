@@ -194,6 +194,14 @@ PLANNER_VIEWS={
     '7_sink_and_waste_bin':((2.3,-.6,2.3),(4.,-3.,.6)),
 }
 
+# Three-table NaCl scene (tables A, B, C and the sink), for the sequence planner.
+SEQUENCE_VIEWS={
+    '1_overview_top':((-2.1,-2.75,7.5),(-2.1,-2.75,0.)),
+    '2_table_a_front':((-3.5,-5.55,1.9),(-3.5,-4.0,.95)),
+    '3_table_b':((-2.8,.05,1.9),(-2.8,-1.3,.95)),
+    '4_table_c_and_sink':((-.5,-5.65,2.1),(-.5,-3.95,.9)),
+}
+
 async def _stable_file(path,before):
     import omni.kit.app
     app=omni.kit.app.get_app();last=None;stable=0
@@ -205,8 +213,8 @@ async def _stable_file(path,before):
         if stable>=10:return
     raise RuntimeError('Viewport capture did not finish writing '+str(path))
 
-async def capture_planner_views():
-    """Render the fixed planner views of the current stage to /workspace/phase1/planner_views/."""
+async def capture_planner_views(views=None,folder_name='planner_views'):
+    """Render fixed planner views of the current stage to /workspace/phase1/<folder_name>/."""
     import omni.kit.app,omni.usd
     from pxr import Gf,UsdGeom
     from omni.kit.viewport.utility import get_active_viewport,capture_viewport_to_file
@@ -217,9 +225,9 @@ async def capture_planner_views():
     camera.GetFocalLengthAttr().Set(18);camera.CreateClippingRangeAttr(Gf.Vec2f(.01,100))
     xform=UsdGeom.Xformable(camera).MakeMatrixXform()
     previous=viewport.camera_path;viewport.camera_path='/World/PlannerCamera'
-    folder=Path('/workspace/phase1/planner_views');folder.mkdir(exist_ok=True);saved=[]
+    folder=Path('/workspace/phase1/'+folder_name);folder.mkdir(exist_ok=True);saved=[]
     try:
-        for name,(eye,target) in PLANNER_VIEWS.items():
+        for name,(eye,target) in (views or PLANNER_VIEWS).items():
             up=(0,1,0) if name.endswith('top') else (0,0,1)
             xform.Set(Gf.Matrix4d().SetLookAt(Gf.Vec3d(*eye),Gf.Vec3d(*target),Gf.Vec3d(*up)).GetInverse())
             for _ in range(30): await omni.kit.app.get_app().next_update_async()

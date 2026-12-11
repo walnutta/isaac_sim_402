@@ -86,7 +86,7 @@ class PourGeometryTests(unittest.TestCase):
         import math
         angle=math.radians(65);co=math.cos(angle);si=math.sin(angle)
         # Neck rim's low edge is (r,0,h): choose translation for a known world outlet.
-        self.source=[[co,0,si,-(.014*co+.1*si)],[0,1,0,0],[-si,0,co,.185-(-.014*si+.1*co)],[0,0,0,1]]
+        self.source=[[co,0,si,-(.014*co+.1*si)],[0,1,0,0],[-si,0,co,.135-(-.014*si+.1*co)],[0,0,0,1]]
         self.receiver=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
     def check(self):
         from lab_runtime.skills import POUR_GEOMETRY,check_pour_alignment
@@ -100,7 +100,7 @@ class PourGeometryTests(unittest.TestCase):
         self.source[0][3]+=.03
         self.assertFalse(self.check()['aligned'])
     def test_center_inside_but_stream_margin_crosses_rim_rejected(self):
-        self.source[0][3]+=.012
+        self.source[0][3]+=.018
         result=self.check();self.assertFalse(result['aligned']);self.assertLess(result['aperture_clearance_m'],0)
     def test_outlet_below_rim_rejected(self):
         self.source[2][3]-=.10

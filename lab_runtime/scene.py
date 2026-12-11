@@ -48,7 +48,7 @@ async def prepare_collection_scene():
     set_cube('glassware_cabinet_top',[-5.05,-2.,.775],[.8,1.5,.05])
     for i,(dx,dy) in enumerate([(-1,-1),(-1,1),(1,-1),(1,1)]):
         set_cube(f'glassware_cabinet_leg_{i}',[-5.05+dx*.36,-2+dy*.71,.375],[.05,.05,.75])
-    for name, pos in [('beaker',[-4.76,-2.4,.875]),('graduated_cylinder',[-4.76,-1.9,.925])]:
+    for name, pos in [('beaker',[-4.76,-2.4,.875]),('graduated_cylinder',[-4.76,-1.9,.875])]:
         prim = UsdGeom.Xform.Define(stage,'/World/'+name).GetPrim()
         prim.GetReferences().AddReference('phase1/glassware/'+name+'.usda')
         # Override the original Cube type and its root collider, leaving child wall colliders.
@@ -162,7 +162,7 @@ async def prepare_experiment_scene():
 # Sink counter right of the workbench (bench spans x -5.0..-2.0; prep area ends at x -0.5). Open legs so the base can tuck in.
 SINK_CENTER=(-1.1,-4.2)                 # counter centre (x, y); counter 1.2 x 0.9 m, top 0.93 m
 SINK_BASIN=((-1.45,-.75),(-4.30,-3.86),.74)   # inner x range, inner y range, floor top z
-SINK_SPOTS={'beaker':[-1.30,-3.95,.815],'graduated_cylinder':[-1.10,-3.95,.865],'stirring_rod':[-.90,-3.95,.85]}
+SINK_SPOTS={'beaker':[-1.30,-3.95,.815],'graduated_cylinder':[-1.10,-3.95,.815],'stirring_rod':[-.90,-3.95,.85]}
 SINK_RECT=(-1.7,-.5,-4.65,-3.75)       # furniture footprint for base-route checks
 
 
@@ -254,13 +254,20 @@ def author_balance(stage):
 TABLE_B_RECT=(-3.4,-2.2,-1.6,-.9)
 TABLE_C_RECT=(-.3,.5,-4.45,-3.75)
 LAB={
-    'start':{'graduated_cylinder':[-3.05,-1.5,1.025],'salt_jar':[-2.55,-1.5,.935],
-             'weigh_boat':[-3.75,-4.05,.9125],'beaker':[-3.25,-4.05,.975],
-             'stirring_rod':[-4.70,-4.08,.926]},
-    'slots':{'A_water_spot':[-2.75,-4.05,1.025],'A_salt_spot':[-2.35,-4.05,.935],
-             'scale_pan':[-4.15,-4.05,.9725],'A_rod_rest':[-4.70,-4.08,.926],
+    # Water beaker (wide, spouted) on table B; graduated cylinder (mixing vessel) on table A.
+    # Beaker z .982: its GPU particle floor plate reaches 7 mm below the glass; at .975 the plate
+    # started inside the table, the beaker popped up and squeezed water out (swap runs 1-2).
+    'start':{'beaker':[-3.05,-1.5,.982],'salt_jar':[-2.55,-1.5,.935],
+             'weigh_boat':[-3.75,-4.05,.9125],'graduated_cylinder':[-3.25,-4.05,.975],
+             # Rod rest right beside the cylinder, between it and the scale (user, 2026-12-11).
+             'stirring_rod':[-3.43,-4.08,.926]},
+    'slots':{'A_water_spot':[-2.75,-4.05,.982],'A_salt_spot':[-2.35,-4.05,.935],
+             'scale_pan':[-4.15,-4.05,.9725],
+             # After stirring the rod goes back on its rest next to the cylinder (user, 2026-12-11):
+             # 18 cm from its axis; the ~20 cm wide hand clears the glass by ~5 cm.
+             'A_rod_rest':[-3.43,-4.08,.926],
              'sink_basin':[-1.30,-3.95,.815]},
-    'scale':[-4.15,-4.05,.9],'rod_rest':[-4.70,-4.08,.9],'tank':[.1,-3.86,.95],
+    'scale':[-4.15,-4.05,.9],'rod_rest':[-3.43,-4.08,.9],'tank':[.1,-3.86,.95],
 }
 
 

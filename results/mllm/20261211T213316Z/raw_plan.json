@@ -1,0 +1,115 @@
+{
+  "experiment_instruction": {
+    "title": "Preparation of 100 mL of 0.1 mol/L aqueous NaCl solution",
+    "materials": [
+      "Graduated cylinder (mixing vessel) on table A",
+      "Water beaker containing 100 mL of water (table B)",
+      "Weigh container with pre-weighed NaCl (about 0.5844 g) on the tared scale (table A)",
+      "Stirring rod on its rest beside the cylinder (table A)",
+      "Calibrated, tared scale (table A)"
+    ],
+    "steps": [
+      "Calculation: n = c x V = 0.1 mol/L x 0.100 L = 0.0100 mol NaCl, so m = 0.0100 mol x 58.44 g/mol = 0.5844 g. The salt is already weighed into the weigh container on the scale.",
+      "Go to table B, pick up the water beaker with 100 mL of water, carry it to table A and set it down on the water spot.",
+      "At table A, pick up the water beaker again, pour all of the water into the cylinder, and set the empty beaker back on the water spot.",
+      "Pick up the weigh container from the scale pan, pour all of the salt into the cylinder, and put the weigh container back on the scale pan.",
+      "Pick up the stirring rod and stir the solution in the cylinder with 4 straight back-and-forth strokes until the salt has dissolved.",
+      "Lay the stirring rod back on its rest. Keep the finished 0.1 mol/L NaCl solution in the cylinder; do not dispose of it."
+    ],
+    "safety_notes": [
+      "Wear safety goggles, a lab coat and gloves.",
+      "Pour slowly and close to the cylinder opening to avoid splashing or spilling.",
+      "Stir gently so the cylinder does not tip over.",
+      "Wipe up any spilled water or salt immediately to prevent slipping.",
+      "Do not discard the prepared solution; label it and leave it in the cylinder."
+    ]
+  },
+  "initial_robot_pose": {
+    "waypoint": "robot_start",
+    "x_m": -3.5,
+    "y_m": -3.2,
+    "yaw_deg": -90
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a005",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a006",
+      "skill": "pour",
+      "object": "water_beaker",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a007",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a008",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a009",
+      "skill": "pour",
+      "object": "weigh_container",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a011",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a012",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "cylinder",
+      "cycles": 4
+    },
+    {
+      "id": "a013",
+      "skill": "place",
+      "object": "stirring_rod",
+      "slot": "A_rod_rest"
+    }
+  ],
+  "assumptions": [
+    "The scale display in the screenshot reads about 0.5875 g instead of the calculated 0.5844 g. Following the task description, the salt is treated as already correctly weighed, and tare and weigh are not used. A mass of 0.5875 g would give about 0.1005 mol/L, which is within normal tolerance.",
+    "Step 1 requires the water beaker to be set down at table A before pouring. It is therefore placed on A_water_spot and then picked up again for pouring.",
+    "The yellow box on table C and the sink in the screenshots are not used. The salt_container appears in the schema but not in the object list, so it is not used.",
+    "The stirring rod is assumed to be on A_rod_rest beside the cylinder and the weigh container on scale_pan, as stated in the lists. Where the screenshots are unclear, the lists are trusted.",
+    "The robot starts with an empty hand at robot_start, which is not a station, so the first navigation to table_b is valid."
+  ]
+}

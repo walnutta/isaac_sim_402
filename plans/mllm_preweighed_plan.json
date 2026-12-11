@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "plan_id": "mllm_20261211T211438Z",
+  "mode": "mllm_generated",
+  "scenario": "preweighed",
+  "source": {
+    "model": "claude-opus-5-5",
+    "run": "20261211T211438Z"
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a005",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a006",
+      "skill": "pour",
+      "object": "water_beaker",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a007",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a008",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a009",
+      "skill": "pour",
+      "object": "weigh_container",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a011",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a012",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "cylinder",
+      "cycles": 4
+    },
+    {
+      "id": "a013",
+      "skill": "place",
+      "object": "stirring_rod",
+      "slot": "A_rod_rest"
+    }
+  ],
+  "instruction": {
+    "title": "Preparation of 100 mL of 0.1 mol/L aqueous NaCl solution",
+    "materials": [
+      "Graduated cylinder (mixing vessel) on table A",
+      "Water beaker containing 100 mL of water (table B)",
+      "Weigh container holding the pre-weighed NaCl (0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g) on the tared scale (table A)",
+      "Stirring rod on its rest beside the cylinder (table A)",
+      "Calibrated, tared scale (table A)"
+    ],
+    "steps": [
+      "Go to table B, pick up the beaker with 100 mL of water, carry it to table A and set it on its water spot.",
+      "At table A, pick up the water beaker again, pour all of the water into the cylinder, then set the beaker back on its water spot.",
+      "Pick up the weigh container with the pre-weighed NaCl from the scale pan, pour all of the salt into the cylinder, then put the weigh container back on the scale pan.",
+      "Pick up the stirring rod, stir the solution in the cylinder with 4 straight back-and-forth strokes until the salt is dissolved, then lay the rod back on its rest.",
+      "Leave the finished 0.1 mol/L NaCl solution in the cylinder. Do not dispose of it."
+    ],
+    "safety_notes": [
+      "Wear safety goggles, a lab coat and gloves.",
+      "Pour slowly and close to the cylinder opening to avoid splashing or spilling.",
+      "Stir gently so the solution does not splash out of the cylinder or tip it over.",
+      "Keep the bench dry. Wipe up any spilled water or salt immediately.",
+      "Do not dispose of the solution: it is the product of this task."
+    ]
+  }
+}

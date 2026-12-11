@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "plan_id": "mllm_20261211T213316Z",
+  "mode": "mllm_generated",
+  "scenario": "preweighed",
+  "source": {
+    "model": "claude-opus-5-5",
+    "run": "20261211T213316Z"
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a005",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a006",
+      "skill": "pour",
+      "object": "water_beaker",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a007",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a008",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a009",
+      "skill": "pour",
+      "object": "weigh_container",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a011",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a012",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "cylinder",
+      "cycles": 4
+    },
+    {
+      "id": "a013",
+      "skill": "place",
+      "object": "stirring_rod",
+      "slot": "A_rod_rest"
+    }
+  ]
+}

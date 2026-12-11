@@ -216,7 +216,7 @@ def _pose_axes(pose): return tuple(_unit(tuple(pose[i][j] for i in range(3))) fo
 
 POUR_GEOMETRY={
     'beaker':{'top_m':.075,'radius_m':.027,'outlet_radius_m':.03},
-    'graduated_cylinder':{'top_m':.125,'radius_m':.016,'outlet_radius_m':.018},
+    'graduated_cylinder':{'top_m':.075,'radius_m':.022,'outlet_radius_m':.024},
     'nacl_bottle':{'top_m':.1,'radius_m':.014,'outlet_radius_m':.014},
     'water_bottle':{'top_m':.1,'radius_m':.014,'outlet_radius_m':.014},
     'weigh_boat':{'top_m':.0125,'half_opening_m':(.023,.023),'half_outlet_m':(.025,.025)},

@@ -19,7 +19,7 @@ class GlasswareTests(unittest.TestCase):
         for name in ('beaker','graduated_cylinder'):
             stage.DefinePrim('/World/'+name).GetReferences().AddReference(str(ROOT/'assets/glassware'/f'{name}.usda'))
         author_particle_bottoms(stage)
-        for name,radius,floor in [('beaker',.027,-.072),('graduated_cylinder',.016,-.115)]:
+        for name,radius,floor in [('beaker',.027,-.072),('graduated_cylinder',.022,-.065)]:
             plates=collider_boxes(stage,'/World/'+name+'/Colliders/Bottom',identity)
             # collider_boxes uses the requested root frame; compare local floor.
             for angle in range(360):

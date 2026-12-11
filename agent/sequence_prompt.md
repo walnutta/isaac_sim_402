@@ -33,6 +33,6 @@ Stations: {stations}
 Placement slots:
 {slots_table}
 
-The robot starts between table A and table B with an empty hand.
+The robot starts between table A and table B with an empty hand, at x = -3.5 m, y = -3.2 m, yaw = -90 deg (world frame; facing table A). Report this pose as the initial robot pose (waypoint name: robot_start).
 
 Output rules: use only the ids listed above; action ids "a001", "a002", ... in order; no code. If the screenshots disagree with the lists, trust the lists and say so in "assumptions".

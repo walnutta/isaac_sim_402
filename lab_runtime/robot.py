@@ -277,7 +277,7 @@ class Phase1Controller:
     async def place(self,name):
         x = -3.75 if name=='beaker' else -3.15
         rotation = self.grasp_rotation(name)
-        desired = np.array([x,-4.05,.975 if name=='beaker' else 1.025])
+        desired = np.array([x,-4.05,.975])
         held_offset = self.object_position(name)-self.pose('endeffector')[:3,3]
         target = desired-held_offset; target[2] += .004
         above = target.copy(); above[2] += .06 if name=='beaker' else .03
@@ -476,9 +476,18 @@ class ExperimentController(Phase1Controller):
 
     async def carry(self):
         base=self.pose('panda_link0')
-        extension=.40 if self.held and self.held!='beaker' else .25
-        target=base[:3,3]+base[:3,:3]@np.array([extension,0,0]); target[2]=1.1
-        await self.move_arm(self.ik(target,self.grasp_rotation(self.held)),2)
+        # .25 m suits the top-down beaker grasp; side grasps (cylinder, beaker carried with water)
+        # need .40: at .25 the side-gripped beaker was out of reach (swap run 3, step 3).
+        side=self.held and (self.held!='beaker' or getattr(self,'beaker_side_grasp',False))
+        extension=.40 if side else .25;height=1.1
+        # An upright rod hangs 14.5 cm below the hand: at .40 m / 1.10 m its tip (0.955 m) was below
+        # the cylinder rim (1.05 m) and the drive-in to the stir pose swept it through the cylinder
+        # (part 2d, step 12). Carry it pulled in and high instead (tip 1.055 m, 0.5 m ahead of base).
+        seed=None
+        if self.held=='stirring_rod' and self.world_matrix('/World/stirring_rod')[2,2]>.9:
+            extension,height,seed=.20,1.20,self.ROD_UP_SEED
+        target=base[:3,3]+base[:3,:3]@np.array([extension,0,0]); target[2]=height
+        await self.move_arm(self.ik(target,self.grasp_rotation(self.held),seed=seed),2)
 
     def approach_pose(self,station,point=None):
         point=np.asarray(point if point is not None else [0,0,0])
@@ -540,14 +549,14 @@ class ExperimentController(Phase1Controller):
         rotation=self.grasp_rotation(name)
         target=before.copy()
         if name=='stirring_rod': target[2]+=.035
-        target+=self.pose('panda_link0')[:3,0]*(.025 if name in ('stirring_rod','graduated_cylinder') else .005)
+        target+=self.pose('panda_link0')[:3,0]*(.025 if name=='stirring_rod' else .015 if name=='graduated_cylinder' else .005)
         approach=target-self.pose('panda_link0')[:3,0]*.12
         if np.linalg.norm(target[:2]-self.pose('panda_link0')[:2,3])<.44:
             approach=target.copy(); approach[2]+=.08
         await self.move_arm(self.ik(approach,rotation),2)
         await self.cartesian(target,rotation,1)
         self.constrain_grasp(name)
-        opening={'stirring_rod':.006,'graduated_cylinder':.018,'beaker':.03}.get(name,.025)
+        opening={'stirring_rod':.006,'graduated_cylinder':.024,'beaker':.03}.get(name,.025)
         await self.gripper(opening)
         lifted=target.copy(); lifted[2]=max(1.1,target[2]+.10)
         await self.cartesian(lifted,rotation,2)
@@ -577,7 +586,7 @@ class ExperimentController(Phase1Controller):
     async def finish_placement(self,name,desired):
         rotation=self.grasp_rotation(name)
         retreat=self.pose('endeffector')[:3,3].copy()
-        if name=='beaker': retreat[2]+=.08
+        if name=='beaker' and not getattr(self,'beaker_side_grasp',False): retreat[2]+=.08
         elif np.linalg.norm(retreat[:2]-self.pose('panda_link0')[:2,3])<.44: retreat[2]+=.10
         else: retreat-=self.pose('panda_link0')[:3,0]*.10
         await self.cartesian(retreat,rotation,1)
@@ -680,7 +689,7 @@ class ExperimentController(Phase1Controller):
         object_in_hand=hand[:3,:3].T@self.world_matrix('/World/'+source)[:3,:3]
         receiver=self.world_matrix('/World/'+destination)
         dest=np.asarray(transform_point(receiver.tolist(),(0,0,POUR_GEOMETRY[destination]['top_m'])))
-        half={'beaker':.075,'graduated_cylinder':.125,'weigh_boat':.0125,'nacl_bottle':.115,'water_bottle':.115}
+        half={'beaker':.075,'graduated_cylinder':.075,'weigh_boat':.0125,'nacl_bottle':.115,'water_bottle':.115}
         tilt=Rotation.from_rotvec(axis*angle).as_matrix()
         end_rotation=tilt@rotation@object_in_hand
         end_pose=np.eye(4);end_pose[:3,:3]=end_rotation
@@ -781,7 +790,9 @@ class ExperimentController(Phase1Controller):
         for point in points: self.ik(point,rotation)
         high=self.pose('endeffector')[:3,3].copy(); high[2]=1.205
         await self.cartesian(high,rotation,1)
-        await self.move_arm(self.ik(above,rotation),2)
+        # Straight line at full height over the near rim (tip ~1 cm above it), then straight down;
+        # a joint-space move here could dip the tip into the rim.
+        await self.cartesian(above,rotation,2)
         await self.cartesian(target,rotation,2)
         rim_now=np.array(rim_center,dtype=float) if rim_center is not None else self.object_position('beaker')+np.array([0,0,.075])
         self.follow_camera=False
@@ -820,6 +831,112 @@ class ExperimentController(Phase1Controller):
         if keep_rod:return
         await self.go_station(station,original)
         await self.put('stirring_rod',original)
+
+    # Stirring configurations found by the offline sweep (base .65-.73 m behind the cylinder).
+    STIR_SEEDS=[np.array([.54,-1.24,-.41,-2.6,-1.51,2.77,-1.26]),np.array([.81,-1.22,-.52,-2.52,-1.73,2.6,-1.17]),
+                np.array([.97,-1.17,-.61,-2.44,-1.86,2.54,-1.12])]
+    # Pulled-in upright-rod carry on the rod-pick branch: every upright carry uses this configuration,
+    # so the lay-down always starts from the joint state the offline check verified.
+    ROD_UP_SEED=np.array([.15,-1.41,-.04,-2.44,-.28,2.59,-2.16])
+
+    def plan_stir(self,center,strokes=4,amp=.014,base=None,points_per_stroke=24,heights=(1.25,1.23,1.205)):
+        """Joint paths for the straight stir, planned outward from the stirring configuration so the
+        descent is the mirror of a well-conditioned lift (planned downward from the carry, joint 6
+        drifted onto its 3.0 rad limit; offline check 2026-12-11). Pass height: the highest of
+        `heights` (rod tip 14.5 cm under the hand) whose path keeps every joint clear of its limits."""
+        L=self.pose('panda_link0') if base is None else base
+        R=L[:3,:3]@self.SIDE_LOCAL
+        target=np.asarray(center,float)-R@self.held_offset
+        side=L[:3,1].copy();side[2]=0;side/=np.linalg.norm(side)
+        carry=L[:3,3]+L[:3,:3]@np.array([.20,0,0]);carry[2]=1.20
+        room=lambda q:float(np.min(np.minimum(q-self.limits[:,0],self.limits[:,1]-q)))
+        best=None
+        for s in [*self.STIR_SEEDS,self.q]:
+            try:q=self.ik(target,R,seed=s,base=L)
+            except RuntimeError:continue
+            if best is None or room(q)>room(best):best=q
+        if best is None:raise RuntimeError('Stir pose unreachable')
+        def seg(a,b,step=.02):
+            n=max(2,int(np.linalg.norm(b-a)/step));return [a+(b-a)*i/n for i in range(1,n+1)]
+        def chain(q,pts):
+            out=[q]
+            for p in pts:out.append(self.ik(p,R,seed=out[-1],base=L))
+            return out
+        n=int(points_per_stroke)
+        stir=chain(best,[target+side*amp*math.sin(2*math.pi*k/n) for k in range(1,int(strokes)*n+1)])
+        failure=None
+        for h in heights:
+            above=target.copy();above[2]=h;high=carry.copy();high[2]=h
+            try:
+                lift=chain(best,seg(target,above))
+                back=chain(lift[-1],seg(above,high)+seg(high,carry))
+            except RuntimeError as exc:failure=str(exc);continue
+            allq=lift+back+stir
+            steps=[float(np.max(np.abs(b-a))) for path in (lift,back,stir) for a,b in zip(path,path[1:])]
+            if min(room(q) for q in allq)<.03 or max(steps)>.2:
+                failure=f'height {h}: joint room {min(room(q) for q in allq):.3f}, max step {max(steps):.3f}';continue
+            return {'target':target,'above':above,'carry':carry,'height':h,'rotation':R,'lift':lift,'back':back,'stir':stir,
+                    'min_joint_room':min(room(q) for q in allq),'max_joint_step':max(steps),'amp':amp}
+        raise RuntimeError('No clean stir path: '+str(failure))
+
+    async def glide_q(self,qs,seconds):
+        """Move through planned joint configurations at a steady pace, one target per frame."""
+        path=[self.q.copy()]+[np.asarray(q) for q in qs]
+        frames=max(len(path),int(seconds*60))
+        for f in range(1,frames+1):
+            u=f/frames*(len(path)-1);k=min(int(u),len(path)-2)
+            self.set_arm(path[k]+(path[k+1]-path[k])*(u-k))
+            await self.frames_wait(1)
+        await self.frames_wait(20)
+        error=float(np.linalg.norm(self.pose('endeffector')[:3,3]-self.fk(path[-1])[:3,3]))
+        if error>.01:raise RuntimeError(f'Arm tracking error {error*1000:.1f} mm on a planned path')
+
+    async def stir_line(self,strokes=4,rim_center=None,inner_radius_m=.022,wall_clearance_m=.002,
+                        stroke_seconds=2.,reach=.65):
+        """Straight back-and-forth stir (user spec, 2026-12-11): carry the upright rod pulled in, rise,
+        pass over the rim high, lower it straight down into the centre of the cylinder, move it
+        `strokes` times back and forth along the robot's sideways axis (seen left-right from the
+        front) with the rod surface `wall_clearance_m` inside the glass, lift it straight up and out."""
+        import omni.timeline
+        if self.held!='stirring_rod':raise RuntimeError('stir_line needs the rod in hand')
+        station=self.station
+        rod_radius=float(UsdGeom.Cylinder(self.stage.GetPrimAtPath('/World/stirring_rod')).GetRadiusAttr().Get())
+        amp=inner_radius_m-rod_radius-wall_clearance_m
+        if amp<=0:raise ValueError('Rod and wall clearance leave no room to stir')
+        center=np.array(rim_center if rim_center is not None else self.object_position('graduated_cylinder')+np.array([0,0,.075]),float)
+        center[2]-=.018      # rod centre 1.8 cm under the rim: the tip ends 1.2 cm above the floor
+        direction=self.pose('panda_link0')[:3,0].copy();direction[2]=0;direction/=np.linalg.norm(direction)
+        target=center-self.grasp_rotation('stirring_rod')@self.held_offset
+        goal=target[:2]-reach*direction[:2];yaw=math.degrees(math.atan2(direction[1],direction[0]))
+        # Fail before driving if the stir has no clean path from the planned base pose.
+        bl=self.pose('base_link');ahead_goal=np.eye(4)
+        ahead_goal[:3,:3]=Rotation.from_euler('z',yaw,degrees=True).as_matrix();ahead_goal[:3,3]=[goal[0],goal[1],bl[2,3]]
+        self.plan_stir(center,strokes,amp,base=ahead_goal@np.linalg.inv(bl)@self.pose('panda_link0'))
+        await self.go_station(station,base_goal=[float(goal[0]),float(goal[1]),yaw])
+        plan=self.plan_stir(center,strokes,amp)   # re-planned from where the base actually stopped
+        self.log('stir_planned',height_m=plan['height'],min_joint_room_rad=plan['min_joint_room'],max_joint_step_rad=plan['max_joint_step'])
+        await self.move_arm(plan['back'][-1],2.5)               # same carry pose, planned joint state
+        await self.glide_q(plan['back'][::-1][1:],5.)           # rise, then level over the near rim
+        rim_now=np.array(rim_center,dtype=float) if rim_center is not None else self.object_position('graduated_cylinder')+np.array([0,0,.075])
+        self.follow_camera=False
+        camera=UsdGeom.Camera(self.stage.GetPrimAtPath('/World/CollectionCamera'))
+        camera.GetFocalLengthAttr().Set(22)
+        UsdGeom.Xformable(camera).MakeMatrixXform().Set(pour_camera_matrix(rim_now,self.pose('base_link')[:3,3]))
+        try:
+            await self.glide_q(plan['lift'][::-1][1:],3.)       # straight down into the centre
+            timeline=omni.timeline.get_timeline_interface();start=timeline.get_current_time()
+            self.stirring=True
+            try:await self.glide_q(plan['stir'][1:],int(strokes)*stroke_seconds)
+            finally:self.stirring=False
+            seconds=timeline.get_current_time()-start
+            await self.glide_q(plan['lift'][1:],3.)             # straight up and out
+            await self.glide_q(plan['back'][1:],5.)             # back over the near rim, down to the carry
+        finally:self.follow_camera=True
+        self.stir_result={'strokes':int(strokes),'motion':'straight back-and-forth along the robot sideways axis',
+                          'amplitude_m':amp,'sweep_width_m':2*(amp+rod_radius),'inner_diameter_m':2*inner_radius_m,
+                          'wall_clearance_m':wall_clearance_m,'pass_height_m':plan['height'],
+                          'center_source':'overhead camera' if rim_center is not None else 'simulator pose','stir_seconds':seconds}
+        self.log('rod_stir_motion',**self.stir_result,dissolution_model='scripted; stirring raises the dissolution rate')
 
 
     async def sink_macro(self,skill):
@@ -867,7 +984,7 @@ class ExperimentController(Phase1Controller):
                             source='graduated_cylinder',event='particle_transfer',outlet_tolerance_m=.002,
                             strict_alignment=True,stop_when=None,stop_after_deg=90,destination='beaker',
                             station='workbench',step_deg=5.,hold_while=None,hold_max_s=6.,settle_after_frames=300,
-                            reverse_stride=1):
+                            reverse_stride=1,aim_offset_m=None,aim_offset_fn=None,pivot_on_lip=False,correct_from_deg=60):
         """return_source: False leaves the vessel tilted; True untilts and puts it back where it was;
         'hold' untilts and keeps holding it (to carry it elsewhere)."""
         """Isolated particle pour from a held vessel (cylinder water or weigh-boat salt) into the beaker."""
@@ -884,17 +1001,20 @@ class ExperimentController(Phase1Controller):
         object_in_hand=hand[:3,:3].T@self.world_matrix('/World/'+source)[:3,:3]
         rotation=self.grasp_rotation(source)
         axis=self.pose('panda_link0')[:3,0].copy()
-        end_rotation=Rotation.from_rotvec(axis*math.radians(tilt_deg)).as_matrix()@rotation@object_in_hand
-        rim=np.asarray(transform_point(self.world_matrix('/World/'+destination).tolist(),(0,0,rim_top)))
-        temp=np.eye(4);temp[:3,:3]=end_rotation
-        outlet=np.asarray(pour_outlet_local(temp.tolist(),POUR_GEOMETRY[source]))
-        flow=end_rotation[:2,2];flow=flow/np.linalg.norm(flow)
-        aim=rim+np.r_[-outlet_bias_m*flow,outlet_height_m]
-        center=aim-end_rotation@outlet
-        target_hand=center-rotation@self.held_offset
+        # aim_offset_m: world shift of the aim point, e.g. to put an off-centre salt pile (not the
+        # middle of the container's edge) over the middle of the opening.
+        shift=np.zeros(3) if aim_offset_m is None else np.asarray(aim_offset_m,float)
+        rim=np.asarray(transform_point(self.world_matrix('/World/'+destination).tolist(),(0,0,rim_top)))+shift
         yaw=math.degrees(math.atan2(axis[1],axis[0]))
-        angles=np.linspace(0,tilt_deg,round(abs(tilt_deg)/step_deg)+1)
-        def plan_tilt(seed0=None):
+        base_now=self.pose('base_link');link0_in_base=np.linalg.inv(base_now)@self.pose('panda_link0')
+        def tilt_geometry(tilt):
+            end_rotation=Rotation.from_rotvec(axis*math.radians(tilt)).as_matrix()@rotation@object_in_hand
+            temp=np.eye(4);temp[:3,:3]=end_rotation
+            outlet=np.asarray(pour_outlet_local(temp.tolist(),POUR_GEOMETRY[source]))
+            flow=end_rotation[:2,2];flow=flow/np.linalg.norm(flow)
+            center=rim+np.r_[-outlet_bias_m*flow,outlet_height_m]-end_rotation@outlet
+            return flow,center,center-rotation@self.held_offset,np.linspace(0,tilt,round(abs(tilt)/step_deg)+1)
+        def plan_tilt(seed0=None,base=None):
             trajectory=[];seed=self.q.copy() if seed0 is None else np.asarray(seed0,float).copy()
             for angle in angles:
                 hand_rotation=Rotation.from_rotvec(axis*math.radians(angle)).as_matrix()@rotation
@@ -902,37 +1022,55 @@ class ExperimentController(Phase1Controller):
                 pose=np.eye(4);pose[:3,:3]=object_rotation
                 lip=np.asarray(pour_outlet_local(pose.tolist(),POUR_GEOMETRY[source]))
                 source_center=center.copy()
-                blend=float(np.clip((abs(angle)-60)/15,0,1))
+                # pivot_on_lip: the pouring edge stays on the aim point at every angle (the vessel turns
+                # about that edge). Otherwise it only reaches the aim from 60-75 deg, and at small tilts
+                # the edge sat up to 3 cm past the aim: rolling salt grains left from there onto the rim.
+                blend=1. if pivot_on_lip else float(np.clip((abs(angle)-60)/15,0,1))
                 direction=object_rotation[:2,2]
                 direction=direction/np.linalg.norm(direction) if np.linalg.norm(direction)>1e-6 else flow
                 aim=rim+np.r_[-outlet_bias_m*direction,outlet_height_m]
                 source_center[:2]=(1-blend)*center[:2]+blend*(aim-object_rotation@lip)[:2]
                 target=source_center-hand_rotation@self.held_offset
                 previous_seed=seed.copy()
-                seed=self.ik(target,hand_rotation,seed=seed)
+                seed=self.ik(target,hand_rotation,seed=seed,base=base)
                 if trajectory and np.max(np.abs(seed-previous_seed))>.35:
                     raise RuntimeError('Pour path rejected: IK changes branch between tilt targets')
                 trajectory.append((float(angle),target,hand_rotation,seed.copy()))
             q0=trajectory[0][3]
             for f in (.25,.5,.75):   # the vessel must stay upright while the arm moves to the start of the tilt
-                z=(self.fk(self.q+(q0-self.q)*f)[:3,:3]@object_in_hand)[:,2]
+                z=(self.fk(self.q+(q0-self.q)*f,base)[:3,:3]@object_in_hand)[:,2]
                 if z[2]<math.cos(math.radians(4)):raise RuntimeError('Pour start would tilt the held vessel')
             return trajectory
-        # The base distance sets the arm's configuration; if the tilt path would switch IK branch,
-        # try a slightly nearer or farther base pose (the vessel stays upright while the base moves).
-        for reach in (.73,.68,.78,.63,.83):
-            goal=target_hand[:2]-reach*axis[:2]
-            try:
-                await self.go_station(station,base_goal=[float(goal[0]),float(goal[1]),yaw])
-                trajectory=None
+        # Plan every candidate before moving. The tilt is a rotation of joint 7 about the hand axis,
+        # which has ~+-166 deg of travel: from some grasps a 120 deg tilt to the left runs into the
+        # joint limit (IK flips branch; part 2 attempts 1-3), while the same tilt to the right is
+        # smooth. So try both tilt directions, then nearer/farther base poses, then other seeds.
+        trajectory=None;last_error=None
+        for tilt in (tilt_deg,-tilt_deg):
+            flow,center,target_hand,angles=tilt_geometry(tilt)
+            for reach in (.73,.68,.78,.63,.83):
+                goal=target_hand[:2]-reach*axis[:2]
+                base_goal=base_now.copy();base_goal[:2,3]=goal
                 for seed0 in (None,[0,-.3,0,-1.9,0,1.6,.8],[0,.2,0,-1.2,0,1.5,.8],[0,-.6,0,-2.3,0,1.9,.8],[0,0,0,-1.6,0,1.9,-.8]):
-                    try:trajectory=plan_tilt(seed0);break
-                    except RuntimeError as exc:last_error=exc
-                if trajectory is None:raise last_error
-                break
-            except (RuntimeError,ValueError) as exc:
-                self.log('pour_base_retry',reach_m=reach,reason=str(exc)[:120])
-                if reach==.83:raise
+                    try:trajectory=plan_tilt(seed0,base_goal@link0_in_base);break
+                    except (RuntimeError,ValueError) as exc:last_error=exc
+                if trajectory is not None:break
+                self.log('pour_base_retry',tilt_deg=tilt,reach_m=reach,reason=str(last_error)[:120])
+            if trajectory is not None:break
+        if trajectory is None:raise last_error
+        self.log('pour_path_selected',tilt_deg=tilt,reach_m=reach,seed=None if seed0 is None else list(seed0))
+        tilt_deg=tilt;self.pour_angle_deg=abs(tilt)
+        await self.go_station(station,base_goal=[float(goal[0]),float(goal[1]),yaw])
+        if aim_offset_fn is not None:
+            # Measured after the base has stopped at the pour pose (that stop is what moves the
+            # contents): shift the aim and re-plan the tilt from here.
+            # Always re-plan from where the base actually stopped (a few mm from the goal shifted
+            # the planned edge by ~4 mm in the dry run).
+            extra=np.asarray(aim_offset_fn(),float)
+            shift=shift+extra;rim=rim+extra
+            flow,center,target_hand,angles=tilt_geometry(tilt)
+            trajectory=plan_tilt(seed0,self.pose('panda_link0'))
+            self.log('pour_aim_shifted',offset_m=extra.tolist())
         self.follow_camera=False
         camera=UsdGeom.Camera(self.stage.GetPrimAtPath('/World/CollectionCamera'))
         camera.CreateClippingRangeAttr(Gf.Vec2f(.01,100))
@@ -961,10 +1099,10 @@ class ExperimentController(Phase1Controller):
                 seconds=1. if angle==0 else (slow_step_seconds or step_seconds) if slow else step_seconds
                 await self.precise_tool_pose(target,r,seconds=seconds,joint_seed=q,max_joint_delta=None if angle==0 else .35)
                 if slow and settle_frames:await self.frames_wait(settle_frames)
-                if abs(angle)>=60:
+                if abs(angle)>=correct_from_deg and angle!=0:
                     for attempt in range(4):
                         receiver=self.world_matrix('/World/'+destination)
-                        aim=np.asarray(transform_point(receiver.tolist(),(0,0,rim_top)))
+                        aim=np.asarray(transform_point(receiver.tolist(),(0,0,rim_top)))+shift
                         actual=self.world_matrix('/World/'+source)
                         lip_world=np.asarray(transform_point(actual.tolist(),pour_outlet_local(actual.tolist(),POUR_GEOMETRY[source])))
                         direction=actual[:2,2];direction=direction/np.linalg.norm(direction)
@@ -1047,15 +1185,30 @@ class ExperimentController(Phase1Controller):
         for q in qs:await self.move_arm(q,.6)
         self.log('rod_turned',upright=upright,hand_m=self.pose('endeffector')[:3,3].tolist())
 
+    # Top-down rod branch (offline IK check of the whole pick/stir/lay path): joint 7 near -2.3.
+    # Unseeded IK from the carry pose found a branch with joint 7 at its limit; the descent then
+    # failed and the arm shoved the base 12 cm back (part 2e).
+    ROD_SEED=np.array([0.,-.3,0.,-2.2,0.,2.0,-.8])
+
+    def check_joint_margin(self,q,what,margin=.05):
+        room=np.minimum(q-self.limits[:,0],self.limits[:,1]-q)
+        if np.min(room)<margin:
+            raise RuntimeError(f'{what}: joint {int(np.argmin(room))+1} within {np.min(room):.3f} rad of its limit')
+
     async def pick_lying_rod(self,name='stirring_rod'):
         await self.gripper(.04)
         rod=self.object_position(name).copy()
-        top=self.rod_rotation(0.);ahead=self.pose('panda_link0')[:3,0]
-        # Grasp 3.5 cm past the centre (away from the robot): once upright the hand sits 3.5 cm
-        # above the rod centre, the same hold that the proven stir motion uses.
+        top=self.rod_rotation(0.);base=self.pose('panda_link0');ahead=base[:3,0]
+        # Grasp 3.5 cm past the centre (upper half once upright): the hand then sits 3.5 cm above
+        # the rod centre, which lets the tip reach 1.2 cm above the cylinder floor while the hand
+        # can still lift the tip ~1 cm over the rim.
         grasp=rod+ahead*.035;grasp[2]=rod[2]+.002
         above=grasp.copy();above[2]+=.10
-        await self.move_arm(self.ik(above,top),2.5)
+        q_above=self.ik(above,top,seed=self.ROD_SEED);self.check_joint_margin(q_above,'rod pick')
+        # Turn the hand onto that branch at the carry pose, in free space, then go in on straight lines.
+        carry=base[:3,3]+base[:3,:3]@np.array([.25,0,0]);carry[2]=1.1
+        await self.move_arm(self.ik(carry,top,seed=q_above),2.5)
+        await self.cartesian(above,top,2)
         await self.cartesian(grasp,top,1.5)
         self.constrain_grasp(name)
         await self.gripper(.006)
@@ -1078,13 +1231,15 @@ class ExperimentController(Phase1Controller):
         low=grasp.copy();low[2]=self.ROD_LOW
         turn=low-ahead*self.ROD_BACK;turn[2]=self.ROD_HIGH
         # Upright in front of the bench, turn it level, carry it level over the rest, lower it.
-        await self.move_arm(self.ik(turn,self.rod_rotation(1.)),2.5)
+        # Straight lines only: a joint-space move here could swing the hanging tip.
+        await self.cartesian(turn,self.rod_rotation(1.),2.5)
         await self.turn_rod(False)
         await self.cartesian(low,top,2)
         await self.cartesian(grasp,top,2)
         await self.release_object();await self.frames_wait(90)
         up=grasp.copy();up[2]=self.ROD_LOW
         await self.cartesian(up,top,1.5)
+        await self.cartesian(up-ahead*self.ROD_BACK,top,2)   # back off level before the hand turns for the carry
         await self.carry();await self.frames_wait(60)
         final=self.object_position(name);axis=self.world_matrix('/World/'+name)[:3,2]
         error=float(np.linalg.norm(final-desired));level=abs(float(axis[2]))

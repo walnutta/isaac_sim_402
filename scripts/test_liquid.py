@@ -18,7 +18,7 @@ class LiquidTests(unittest.TestCase):
         points,unit=seed_cylinder(80)
         self.assertEqual(len(points),10000)
         self.assertAlmostEqual(len(points)*unit,80)
-        self.assertTrue(all(math.hypot(x,y)<.015 and -.115<z<.125 for x,y,z in points))
+        self.assertTrue(all(math.hypot(x,y)<.021 and -.065<z<.075 for x,y,z in points))
     def test_oversized_seed_rejected(self):
         with self.assertRaises(ValueError):seed_cylinder(500)
     def test_bad_resolution_rejected(self):

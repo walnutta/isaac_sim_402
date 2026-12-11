@@ -1,0 +1,634 @@
+{
+  "success": true,
+  "scenario": "preweighed",
+  "plan_source": {
+    "model": "claude-opus-5-5",
+    "run": "20261211T211438Z"
+  },
+  "plan_check": {
+    "success": true,
+    "completed_actions": 13,
+    "error": null,
+    "milestones": [
+      "water_beaker on table A",
+      "pour water",
+      "pour salt",
+      "weigh_container on scale",
+      "stir",
+      "rod on its rest"
+    ],
+    "final_slots": {
+      "water_beaker": "A_water_spot",
+      "weigh_container": "scale_pan",
+      "stirring_rod": "A_rod_rest"
+    },
+    "held": null,
+    "station": "table_a"
+  },
+  "total_actions": 13,
+  "completed_actions": 13,
+  "steps": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "description": "Go to table B",
+      "sim_start_s": 10.041666666666659,
+      "sim_end_s": 42.12499999999979,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "description": "Pick up the water beaker",
+      "sim_start_s": 42.12499999999979,
+      "sim_end_s": 81.12500000000048,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "description": "Go to table A",
+      "sim_start_s": 81.12500000000048,
+      "sim_end_s": 178.66666666666094,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "description": "Set the water beaker down on table A",
+      "sim_start_s": 178.66666666666094,
+      "sim_end_s": 222.37499999998434,
+      "water_spilled_total_ml": 0.0,
+      "position": [
+        -2.7499887943267822,
+        -4.050004005432129,
+        0.981999933719635
+      ]
+    },
+    {
+      "id": "a005",
+      "skill": "pick",
+      "description": "Pick up the water beaker",
+      "sim_start_s": 222.37499999998434,
+      "sim_end_s": 261.9999999999794,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a006",
+      "skill": "pour",
+      "description": "Pour the water beaker into the cylinder",
+      "sim_start_s": 261.9999999999794,
+      "sim_end_s": 473.70833333340903,
+      "water_spilled_total_ml": 0.008
+    },
+    {
+      "id": "a007",
+      "skill": "place",
+      "description": "Set the water beaker down on table A",
+      "sim_start_s": 473.70833333340903,
+      "sim_end_s": 569.2083333333744,
+      "water_spilled_total_ml": 0.008,
+      "position": [
+        -2.7499845027923584,
+        -4.050008773803711,
+        0.981999933719635
+      ]
+    },
+    {
+      "id": "a008",
+      "skill": "pick",
+      "description": "Pick up the weigh container",
+      "sim_start_s": 569.2083333333744,
+      "sim_end_s": 635.9166666666471,
+      "water_spilled_total_ml": 0.008
+    },
+    {
+      "id": "a009",
+      "skill": "pour",
+      "description": "Pour the weigh container into the cylinder",
+      "sim_start_s": 635.9166666666471,
+      "sim_end_s": 817.9999999998148,
+      "water_spilled_total_ml": 0.008
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "description": "Set the weigh container down on the scale",
+      "sim_start_s": 817.9999999998148,
+      "sim_end_s": 888.9583333330836,
+      "water_spilled_total_ml": 0.008,
+      "position": [
+        -4.15000057220459,
+        -4.049999237060547,
+        0.9725000262260437
+      ]
+    },
+    {
+      "id": "a011",
+      "skill": "pick",
+      "description": "Pick up the stirring rod",
+      "sim_start_s": 888.9583333330836,
+      "sim_end_s": 1023.7916666662943,
+      "water_spilled_total_ml": 0.008
+    },
+    {
+      "id": "a012",
+      "skill": "stir",
+      "description": "Stir the cylinder: 4 back-and-forth strokes",
+      "sim_start_s": 1023.7916666662943,
+      "sim_end_s": 1122.4999999998065,
+      "water_spilled_total_ml": 0.008,
+      "stir": {
+        "strokes": 4,
+        "motion": "straight back-and-forth along the robot sideways axis",
+        "amplitude_m": 0.014,
+        "sweep_width_m": 0.04,
+        "inner_diameter_m": 0.044,
+        "wall_clearance_m": 0.002,
+        "pass_height_m": 1.25,
+        "center_source": "overhead camera",
+        "stir_seconds": 20.83333333337123
+      },
+      "detection_error_mm": 0.37003108426292286
+    },
+    {
+      "id": "a013",
+      "skill": "place",
+      "description": "Set the stirring rod down on table A",
+      "sim_start_s": 1122.4999999998065,
+      "sim_end_s": 1280.7083333334276,
+      "water_spilled_total_ml": 0.008,
+      "position": [
+        -3.430001735687256,
+        -4.080098628997803,
+        0.9259999990463257
+      ]
+    }
+  ],
+  "models": {
+    "water": "GPU PBD particles, 2 mm, 100 mL",
+    "salt": "solid PBD grains, 2 mm, 2160 kg/m3, physical mass per grain",
+    "scale": "modeled load cell: nominal 1.2000 g container + simulated grains resting in it, minus tare",
+    "dissolution": "scripted rate model (not chemistry)",
+    "grasps": "assisted fixed joints after pregrasp alignment"
+  },
+  "run_id": "20261211T211531259340Z",
+  "grain_g": 0.01728,
+  "jar_grains": 34,
+  "particles": 12500,
+  "water_ml_initial": 100.0,
+  "weighed_g": 0.58752,
+  "start_state": "Pre-weighed: the weigh container with the salt sits on the tared scale at table A; the water beaker (100 mL) is on table B.",
+  "water": {
+    "counts": {
+      "in_water_beaker": 0,
+      "in_cylinder": 12499,
+      "in_tank": 0,
+      "spilled": 1,
+      "in_flight": 0,
+      "lost": 0
+    },
+    "total": 12500,
+    "accounted": 12500,
+    "classification": "particle centers, 0.3 mm boundary tolerance",
+    "volume_ml": {
+      "in_water_beaker": 0.0,
+      "in_cylinder": 99.992,
+      "in_tank": 0.0,
+      "spilled": 0.008,
+      "in_flight": 0.0,
+      "lost": 0.0
+    }
+  },
+  "salt": {
+    "counts": {
+      "in_container": 0,
+      "in_cylinder": 34,
+      "in_tank": 0,
+      "spilled": 0,
+      "in_flight": 0,
+      "lost": 0,
+      "in_jar": 0
+    },
+    "amount": {
+      "in_container": 0.0,
+      "in_cylinder": 0.58752,
+      "in_tank": 0.0,
+      "spilled": 0.0,
+      "in_flight": 0.0,
+      "lost": 0.0,
+      "in_jar": 0
+    },
+    "total": 34,
+    "accounted": 34,
+    "classification": "particle centers, 0.3 mm boundary tolerance"
+  },
+  "initial": {
+    "water": {
+      "counts": {
+        "in_water_beaker": 12500,
+        "in_cylinder": 0,
+        "in_tank": 0,
+        "spilled": 0,
+        "in_flight": 0,
+        "lost": 0
+      },
+      "total": 12500,
+      "accounted": 12500,
+      "classification": "particle centers, 0.3 mm boundary tolerance",
+      "volume_ml": {
+        "in_water_beaker": 100.0,
+        "in_cylinder": 0.0,
+        "in_tank": 0.0,
+        "spilled": 0.0,
+        "in_flight": 0.0,
+        "lost": 0.0
+      }
+    },
+    "salt": {
+      "counts": {
+        "in_container": 34,
+        "in_cylinder": 0,
+        "in_tank": 0,
+        "spilled": 0,
+        "in_flight": 0,
+        "lost": 0,
+        "in_jar": 0
+      },
+      "amount": {
+        "in_container": 0.58752,
+        "in_cylinder": 0.0,
+        "in_tank": 0.0,
+        "spilled": 0.0,
+        "in_flight": 0.0,
+        "lost": 0.0,
+        "in_jar": 0
+      },
+      "total": 34,
+      "accounted": 34,
+      "classification": "particle centers, 0.3 mm boundary tolerance"
+    }
+  },
+  "salt_in_cylinder_g": 0.58752,
+  "cylinder_detection": {
+    "center_m": [
+      -3.250370031084263,
+      -4.050000190734862,
+      1.049999964237213
+    ],
+    "opening_radius_m": 0.022938066878179824,
+    "pixels": 1174,
+    "u": 441.4405158619761,
+    "v": 239.49999999999955,
+    "radius_px": 14.011321662742882,
+    "rim_pixels": 140,
+    "rim_depth_m": 0.9000000357627869,
+    "camera": {
+      "path": "/World/BenchOverheadCamera",
+      "eye_m": [
+        -3.45,
+        -4.050000190734863,
+        1.95
+      ],
+      "resolution": [
+        640,
+        480
+      ],
+      "focal_mm": 18.0
+    },
+    "true_center_xy_m": [
+      -3.25,
+      -4.050000190734863
+    ],
+    "xy_error_mm": 0.37003108426292286
+  },
+  "solution": {
+    "salt_weighed_g": 0.58752,
+    "salt_in_cylinder_g": 0.58752,
+    "dissolved_g": 0.58752,
+    "all_dissolved": true,
+    "water_in_cylinder_ml": 99.992,
+    "concentration_mol_l": 0.10054192425743137,
+    "target_mol_l": 0.1,
+    "dissolution_model": {
+      "unstirred_time_constant_s": 60.0,
+      "stirring_multiplier": 6.0,
+      "physical": false
+    },
+    "concentration_error_fraction": 0.005419242574313671
+  },
+  "dissolution_samples": [
+    {
+      "t_s": 0.2916666666664014,
+      "submerged": 34,
+      "dissolved_g": 0.0028559999999974027,
+      "stirring": false
+    },
+    {
+      "t_s": 1.458333333332007,
+      "submerged": 34,
+      "dissolved_g": 0.014279999999987011,
+      "stirring": false
+    },
+    {
+      "t_s": 2.6249999999976126,
+      "submerged": 34,
+      "dissolved_g": 0.025703999999976624,
+      "stirring": false
+    },
+    {
+      "t_s": 3.791666666663218,
+      "submerged": 34,
+      "dissolved_g": 0.03712799999996624,
+      "stirring": false
+    },
+    {
+      "t_s": 4.958333333328824,
+      "submerged": 34,
+      "dissolved_g": 0.04855199999995584,
+      "stirring": false
+    },
+    {
+      "t_s": 6.124999999994429,
+      "submerged": 34,
+      "dissolved_g": 0.059975999999945455,
+      "stirring": false
+    },
+    {
+      "t_s": 7.291666666660035,
+      "submerged": 34,
+      "dissolved_g": 0.07139999999993507,
+      "stirring": false
+    },
+    {
+      "t_s": 8.45833333332564,
+      "submerged": 34,
+      "dissolved_g": 0.08282399999992468,
+      "stirring": false
+    },
+    {
+      "t_s": 9.624999999991246,
+      "submerged": 34,
+      "dissolved_g": 0.09424799999991429,
+      "stirring": false
+    },
+    {
+      "t_s": 10.791666666656852,
+      "submerged": 34,
+      "dissolved_g": 0.10567199999990388,
+      "stirring": false
+    },
+    {
+      "t_s": 11.958333333322457,
+      "submerged": 34,
+      "dissolved_g": 0.11709599999989351,
+      "stirring": false
+    },
+    {
+      "t_s": 13.124999999988063,
+      "submerged": 34,
+      "dissolved_g": 0.12851999999988312,
+      "stirring": false
+    },
+    {
+      "t_s": 14.291666666653668,
+      "submerged": 34,
+      "dissolved_g": 0.13994399999987273,
+      "stirring": false
+    },
+    {
+      "t_s": 15.458333333319274,
+      "submerged": 34,
+      "dissolved_g": 0.1513679999998623,
+      "stirring": false
+    },
+    {
+      "t_s": 16.62499999998488,
+      "submerged": 34,
+      "dissolved_g": 0.16279199999985194,
+      "stirring": false
+    },
+    {
+      "t_s": 17.791666666650485,
+      "submerged": 34,
+      "dissolved_g": 0.17421599999984158,
+      "stirring": false
+    },
+    {
+      "t_s": 18.95833333331609,
+      "submerged": 34,
+      "dissolved_g": 0.18563999999983113,
+      "stirring": false
+    },
+    {
+      "t_s": 20.124999999981696,
+      "submerged": 34,
+      "dissolved_g": 0.19706399999982077,
+      "stirring": false
+    },
+    {
+      "t_s": 21.291666666647302,
+      "submerged": 34,
+      "dissolved_g": 0.2084879999998104,
+      "stirring": false
+    },
+    {
+      "t_s": 22.458333333312908,
+      "submerged": 34,
+      "dissolved_g": 0.21991199999979996,
+      "stirring": false
+    },
+    {
+      "t_s": 23.624999999978513,
+      "submerged": 34,
+      "dissolved_g": 0.2313359999997896,
+      "stirring": false
+    },
+    {
+      "t_s": 24.79166666664412,
+      "submerged": 34,
+      "dissolved_g": 0.24275999999977924,
+      "stirring": false
+    },
+    {
+      "t_s": 25.958333333309724,
+      "submerged": 34,
+      "dissolved_g": 0.2541839999997688,
+      "stirring": false
+    },
+    {
+      "t_s": 27.12499999997533,
+      "submerged": 34,
+      "dissolved_g": 0.2656079999997584,
+      "stirring": false
+    },
+    {
+      "t_s": 28.291666666640936,
+      "submerged": 34,
+      "dissolved_g": 0.2770319999997481,
+      "stirring": false
+    },
+    {
+      "t_s": 29.45833333330654,
+      "submerged": 34,
+      "dissolved_g": 0.28845599999973764,
+      "stirring": false
+    },
+    {
+      "t_s": 30.624999999972147,
+      "submerged": 34,
+      "dissolved_g": 0.29987999999972725,
+      "stirring": false
+    },
+    {
+      "t_s": 31.791666666637752,
+      "submerged": 34,
+      "dissolved_g": 0.3113039999997168,
+      "stirring": false
+    },
+    {
+      "t_s": 32.95833333330336,
+      "submerged": 34,
+      "dissolved_g": 0.3227279999997065,
+      "stirring": false
+    },
+    {
+      "t_s": 34.12499999996896,
+      "submerged": 34,
+      "dissolved_g": 0.3341519999996961,
+      "stirring": false
+    },
+    {
+      "t_s": 35.29166666663457,
+      "submerged": 34,
+      "dissolved_g": 0.3455759999996857,
+      "stirring": false
+    },
+    {
+      "t_s": 36.458333333300175,
+      "submerged": 34,
+      "dissolved_g": 0.35699999999967535,
+      "stirring": false
+    },
+    {
+      "t_s": 37.62499999996578,
+      "submerged": 34,
+      "dissolved_g": 0.3684239999996649,
+      "stirring": false
+    },
+    {
+      "t_s": 38.791666666631386,
+      "submerged": 34,
+      "dissolved_g": 0.3798479999996545,
+      "stirring": false
+    },
+    {
+      "t_s": 39.95833333329699,
+      "submerged": 34,
+      "dissolved_g": 0.3912719999996442,
+      "stirring": false
+    },
+    {
+      "t_s": 41.1249999999626,
+      "submerged": 34,
+      "dissolved_g": 0.40269599999963374,
+      "stirring": false
+    },
+    {
+      "t_s": 42.2916666666282,
+      "submerged": 34,
+      "dissolved_g": 0.41411999999962334,
+      "stirring": false
+    },
+    {
+      "t_s": 43.45833333329381,
+      "submerged": 34,
+      "dissolved_g": 0.425543999999613,
+      "stirring": false
+    },
+    {
+      "t_s": 44.624999999959414,
+      "submerged": 34,
+      "dissolved_g": 0.43696799999960256,
+      "stirring": false
+    },
+    {
+      "t_s": 45.79166666662502,
+      "submerged": 34,
+      "dissolved_g": 0.4483919999995922,
+      "stirring": false
+    },
+    {
+      "t_s": 46.958333333290625,
+      "submerged": 34,
+      "dissolved_g": 0.45981599999958184,
+      "stirring": false
+    },
+    {
+      "t_s": 48.12499999995623,
+      "submerged": 34,
+      "dissolved_g": 0.4712399999995714,
+      "stirring": false
+    },
+    {
+      "t_s": 49.291666666621836,
+      "submerged": 34,
+      "dissolved_g": 0.482663999999561,
+      "stirring": false
+    },
+    {
+      "t_s": 50.45833333328744,
+      "submerged": 34,
+      "dissolved_g": 0.49408799999955066,
+      "stirring": false
+    },
+    {
+      "t_s": 51.62499999995305,
+      "submerged": 34,
+      "dissolved_g": 0.5055119999995402,
+      "stirring": false
+    },
+    {
+      "t_s": 52.79166666661865,
+      "submerged": 34,
+      "dissolved_g": 0.5169359999995298,
+      "stirring": false
+    },
+    {
+      "t_s": 53.95833333328426,
+      "submerged": 34,
+      "dissolved_g": 0.5283599999995195,
+      "stirring": false
+    },
+    {
+      "t_s": 55.124999999949864,
+      "submerged": 34,
+      "dissolved_g": 0.5397839999995091,
+      "stirring": false
+    },
+    {
+      "t_s": 56.29166666661547,
+      "submerged": 34,
+      "dissolved_g": 0.5512079999994987,
+      "stirring": false
+    },
+    {
+      "t_s": 57.458333333281075,
+      "submerged": 34,
+      "dissolved_g": 0.5626319999994883,
+      "stirring": false
+    },
+    {
+      "t_s": 58.62499999994668,
+      "submerged": 34,
+      "dissolved_g": 0.5740559999994779,
+      "stirring": false
+    },
+    {
+      "t_s": 59.79166666661229,
+      "submerged": 34,
+      "dissolved_g": 0.5854799999994674,
+      "stirring": false
+    }
+  ]
+}

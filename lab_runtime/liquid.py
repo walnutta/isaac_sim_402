@@ -6,8 +6,8 @@ meniscus measurement. Particle creation happens only during test setup.
 import math
 
 
-def seed_cylinder(volume_ml, spacing_m=.002, inner_radius_m=.016,
-                  bottom_m=-.115, top_m=.125):
+def seed_cylinder(volume_ml, spacing_m=.002, inner_radius_m=.022,
+                  bottom_m=-.065, top_m=.075):
     if not all(math.isfinite(x) and x>0 for x in (volume_ml,spacing_m,inner_radius_m)):
         raise ValueError('Invalid liquid dimensions')
     unit_ml=spacing_m**3*1e6
@@ -44,7 +44,7 @@ def classify_particles(positions,source_pose,receiver_pose,expected_count,unit_m
     for point in positions:
         if not all(math.isfinite(x) for x in point) or not (-6.1<point[0]<6.1 and -6.6<point[1]<6.6 and -.2<point[2]<5):
             counts['lost']+=1;continue
-        source=inside(point,source_pose,.016,-.115,.125)
+        source=inside(point,source_pose,.022,-.065,.075)
         receiver=inside(point,receiver_pose,.027,-.072,.075)
         if source and receiver: key='ambiguous'
         elif source:key='retained'
@@ -64,6 +64,7 @@ def classify_particles(positions,source_pose,receiver_pose,expected_count,unit_m
 SALT_DENSITY_KG_M3=2160.
 NACL_MOLAR_MASS_G_MOL=58.44
 BEAKER_INTERIOR=(.027,-.072,.075)          # radius, local floor z, local rim z
+CYLINDER_INTERIOR=(.022,-.065,.075)        # graduated cylinder: radius, local floor z, local rim z
 BOAT_INTERIOR=(.023,-.0095,.0125)         # half width, local floor z, local rim z
 
 
@@ -167,13 +168,13 @@ def classify_regions(positions,regions,expected_count,unit,particle_radius_m=.00
 
 
 def submerged_grains(grain_positions,water_positions,beaker_pose,min_water_particles=50,
-                     surface_percentile=.98,clearance_m=.001):
+                     surface_percentile=.98,clearance_m=.001,interior=None):
     """Flags grains inside the beaker that sit below the captured water's surface.
 
     The surface is a high percentile of captured water heights, so a few splashing
     particles do not raise it. Returns (flags, surface local z or None).
     """
-    radius,floor,rim=BEAKER_INTERIOR
+    radius,floor,rim=interior or BEAKER_INTERIOR
     heights=sorted(r[2] for r in (_local(p,beaker_pose) for p in water_positions)
                    if math.hypot(r[0],r[1])<=radius and floor<=r[2]<=rim)
     if len(heights)<min_water_particles:return [False]*len(grain_positions),None
@@ -221,7 +222,7 @@ def author_particle_bottoms(stage):
     """GPU box floors preserve interior surfaces and extend downwards for contact."""
     from pxr import UsdGeom,UsdPhysics
     from .glassware import box
-    for name,radius,thickness in [('beaker',.03,.003),('graduated_cylinder',.018,.002),('salt_jar',.025,.003)]:
+    for name,radius,thickness in [('beaker',.03,.003),('graduated_cylinder',.024,.002),('salt_jar',.025,.003)]:
         if not stage.GetPrimAtPath('/World/'+name):continue
         path='/World/'+name+'/Colliders/Bottom'
         root=UsdGeom.Xform.Define(stage,path).GetPrim()
@@ -240,7 +241,7 @@ def author_particle_bottoms(stage):
 
 
 class ParticleLiquid:
-    def __init__(self,stage,source_pose,volume_ml=80,spacing_m=.002,physics_hz=480):
+    def __init__(self,stage,source_pose,volume_ml=80,spacing_m=.002,physics_hz=480,interior=None):
         import numpy as np
         import carb
         from pxr import Gf,Sdf,UsdGeom,UsdPhysics,PhysxSchema
@@ -250,7 +251,8 @@ class ParticleLiquid:
         from .scene import configure_contacts
         configure_contacts(stage)
         self.stage=stage;self.spacing=spacing_m
-        local,self.unit_ml=seed_cylinder(volume_ml,spacing_m)
+        # interior: (radius, floor, rim) of the source vessel; default the graduated cylinder
+        local,self.unit_ml=seed_cylinder(volume_ml,spacing_m,*(interior or ()))
         self.initial=np.asarray(local)@np.asarray(source_pose)[:3,:3].T+np.asarray(source_pose)[:3,3]
         self.count=len(local);self.path='/World/Liquid/Particles'
         self.history=[]

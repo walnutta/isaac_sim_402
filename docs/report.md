@@ -1,133 +1,254 @@
-# Robotic preparation of 100 mL of 0.1 M NaCl in Isaac Sim — Honors Option report
+# Robotic preparation of 100 mL of 0.1 M NaCl in Isaac Sim, planned by a multimodal LLM
 
 ## 1. Goal
 
 A mobile manipulator (Clearpath Ridgeback base + Franka Panda arm) in NVIDIA Isaac Sim 6.2 prepares
-100 mL of 0.1 mol/L NaCl solution in a simulated teaching lab, then disposes of it.
-A multimodal LLM (Claude) writes the experiment instruction and the action plan from a scene screenshot.
+100 mL of 0.1 mol/L NaCl solution in a simulated teaching lab. A multimodal LLM (Claude,
+`claude-opus-5-5`) looks at screenshots of the scene and writes three things: the experiment
+instruction, the initial robot position, and the action sequence. The robot then executes that
+sequence.
 
-0.1 mol/L × 0.100 L × 58.44 g/mol = **0.5844 g NaCl** in **100 mL** water.
+0.1 mol/L × 0.100 L × 58.44 g/mol = **0.5844 g NaCl** in **100 mL** of water.
 
-## 2. Scene (three tables)
+## 2. Scene and assets
 
-| Table | Contents at start |
-|---|---|
-| A (workbench) | mixing cylinder; stirring rod lying horizontally on a rest; calibrated scale; empty weigh container beside the scale |
-| B (supply table) | salt container (≈1.04 g NaCl as 60 grains); water beaker holding 100 mL water |
-| C (dump table) | liquid dump tank; the sink counter stands right next to it |
+The base room is `scenes/chemistry_lab_robot.usda`. `lab_runtime/scene.py` adds tables B and C,
+the scale, the rod rest and the dump tank. The glassware assets are in `assets/glassware/`.
 
-Each table has its own camera that faces the robot head-on while it works there (A and C from the
-south wall, B from the north). Pours, weighing and stirring use a close-up camera placed across
-the receiving vessel from the robot. The scale's 7-segment display faces that camera.
+All assets load with collision physics; the dynamic objects are simulated rigid bodies. The table
+below was checked on the live stage.
 
-Naming: the "cylinder" (the mixing vessel) is the wide 6 cm vessel. The "water beaker" is the
-graduated 100 mL vessel that holds the water.
+| Asset | Where | Physics |
+|---|---|---|
+| Workbench (table A) | south wall | static colliders |
+| Table B (supply), table C (dump) | north aisle; east of the sink | static colliders |
+| Reagent (chemical) shelf with NaCl bottle and water bottle | north-west | shelf static; bottles are rigid bodies |
+| Glassware cabinet | west wall | static colliders |
+| Sink station (counter, basin, faucet) | beside table C | 13 static colliders |
+| Balance station, waste bin | east side | static colliders |
+| Calibrated scale with 7-segment display | table A | static colliders |
+| Water beaker, graduated cylinder (mixing vessel), weigh container, stirring rod | tables A and B | rigid bodies, tessellated wall colliders |
+| Rod rest (two blocks with grooves) | table A, beside the cylinder | static colliders |
+| Liquid dump tank | table C | static colliders |
+| Water | the beaker | GPU position-based-dynamics (PBD) particles: 12,500 × 2 mm = 100 mL, 480 Hz |
+| Salt | the weigh container | 34 solid PBD grains of 2 mm, 0.01728 g each (2160 kg/m³) |
 
-## 3. Sequence (28 actions)
+The task uses tables A and B only. Table C, the sink, the shelf, the cabinet and the balance
+station are present but not used.
 
-1. Go to table B, pick up the water beaker, bring it to table A, and set it down.
-2. Go back to table B, pick up the salt container, bring it to table A, and set it down.
-3. Put the empty weigh container on the scale and tare it (the display reads 0.0000 g).
-4. Pick up the salt container and tilt it slowly over the weigh container until the scale reads the target mass. Set the container down.
-5. Pour the water from the water beaker into the cylinder. Set the beaker down.
-6. Tip the weighed salt from the weigh container into the cylinder. Return the container to the scale.
-7. Pick up the lying rod with a top-down grasp and turn it upright in the air. Locate the cylinder opening with the overhead camera. Lower the rod into the middle and stir 5 clockwise circular rounds. Lay the rod back down on its rest.
-8. Carry the cylinder to table C and empty it into the dump tank.
-9. Put the cylinder in the sink.
+Start state (pre-weighed scenario):
+- **Table A:** the cylinder; the stirring rod lying on its rest right beside the cylinder; the
+  scale with the weigh container holding the pre-weighed salt. The scale reads 0.5875 g
+  (34 grains × 0.01728 g).
+- **Table B:** the water beaker with 100 mL of water.
 
-## 4. How it works
+The overview images are `results/mllm/views_preweighed/` (planner input) and
+`results/sequence_run/room_overview_*.png` (whole room).
 
-- **Planning (MLLM).** `scripts/mllm_plan.py --sequence` sends the scene screenshot, the objects, stations and slots, the skills, and the instructor's order to `claude-opus-5-5`. Structured JSON output is constrained to the scene's ids.
-  - The model returns an instruction and an action list. `lab_runtime/sequence.py::check_plan` checks every precondition symbolically (hand state, station, slot, tare before weighing, water before salt, stir before dump, dump before sink).
-  - Failures go back to the model for repair (up to 3 rounds).
-- **Execution.** `lab_runtime/sequence.py::run_sequence` checks the plan before any motion, then maps each action onto robot skills in `lab_runtime/robot.py`:
-  - **Driving:** A* base routes around inflated furniture. The robot turns in place in the aisle before driving.
-  - **Arm:** numerical inverse kinematics (IK).
-  - **Grasps:** assisted fixed-joint grasps after the hand is aligned with the object.
-  - **Pours:** tilt trajectories that are checked for collisions before the arm moves.
-- **Physics.**
-  - **Water:** GPU position-based-dynamics (PBD) particles, 12,500 particles of 2 mm = 100 mL, 480 Hz.
-  - **Salt:** solid frictional PBD grains of 2 mm. Each grain carries its physical mass, 2160 kg/m³ × (2 mm)³ = 0.01728 g.
-- **Scale.** The reading is a modeled load cell: a nominal 1.2000 g for the container plus the simulated grains resting in it, minus the tare. It is shown on the scale's display.
-- **Weighing.** The robot tilts the salt container in 2.5° steps. It holds an angle while grains are still running and tilts further only when the flow stops. It stops as soon as the grains on the scale plus those already falling reach the target.
-- **Perception.** Before stirring, an overhead camera's segmentation and depth images find the cylinder's rim ring. A circle fit gives the rim centre, which is projected back into world coordinates.
-- **Stirring.** The rod's lap radius is the cylinder's inner radius minus the rod radius minus 5 mm. The rod makes 5 clockwise laps, then leaves by backing the base away in a straight line.
-- **Lying rod.** The robot picks it top-down 3.5 cm past its centre, pulls it 30 cm back off the bench, and turns it upright while rising from 1.03 m to 1.14 m. This path was checked with IK; the hanging tip stays above 0.98 m.
-- **Dissolution** is a scripted rate model, not chemistry. A grain under the simulated water surface dissolves with a time constant of 60 s, six times faster while stirring.
-- **Safety guard.** Every 0.5 s of simulation the run checks for these and stops if any occurs:
-  - water spill above the limit
-  - any object not in the hand moving more than 2 cm
-  - a vessel tipping more than about 14°
-  - the rod leaving its level rest
+## 3. MLLM planning
+
+**Input to the model:**
+- Five screenshots of the start scene: a top view; table A from the front; a top close-up of
+  table A; table B; table C with the sink.
+- A system prompt with the goal, the scene, the instructor's required order, the rules the robot
+  follows, the skills with their fields, the object/station/slot ids, and the start pose.
+- A JSON schema that restricts every field to the scene's ids.
+
+**Checking and repair.** `lab_runtime/sequence.py::check_plan` checks every action symbolically
+before any motion: hand state, current station, slot, water before salt, stir with the rod held,
+and the final places. An infeasible plan goes back to the model with the error, for up to 3 repair
+rounds.
+
+**Prompts used:**
+- System prompt: `agent/sequence_prompt_preweighed.md`, filled in by
+  `scripts/mllm_plan.py::sequence_prompt`. The filled text is saved in each run's `request.json`.
+- User message: the five images, then "These 5 screenshots show the lab scene. Write the
+  experiment instruction and the full action sequence."
+- Command: `.venv/Scripts/python.exe scripts/mllm_plan.py --sequence --scenario preweighed --images <5 screenshots> --install`
+
+**Model output:**
+
+- **Experiment instruction** (`results/mllm/20261211T213316Z/instruction.md`). It gives the mass
+  calculation, materials, the six procedure steps, safety notes, and the planner's assumptions. The
+  model noticed that the scale shows 0.5875 g rather than the calculated 0.5844 g, and recorded
+  that in its assumptions.
+- **Initial robot position:** `robot_start`, x = −3.5 m, y = −3.2 m, yaw = −90° (facing table A),
+  between tables A and B.
+- **Action sequence:** 13 actions, `plans/mllm_preweighed_plan.json`. This is the executed plan;
+  no edits were needed.
+
+| # | Action | # | Action |
+|---|---|---|---|
+| 1 | navigate table_b | 8 | pick weigh_container |
+| 2 | pick water_beaker | 9 | pour weigh_container → cylinder |
+| 3 | navigate table_a | 10 | place weigh_container → scale_pan |
+| 4 | place water_beaker → A_water_spot | 11 | pick stirring_rod |
+| 5 | pick water_beaker | 12 | stir cylinder, 4 back-and-forth strokes |
+| 6 | pour water_beaker → cylinder | 13 | place stirring_rod → A_rod_rest |
+| 7 | place water_beaker → A_water_spot | | |
+
+### Plan quality
+
+Plan quality is the share of the model's actions that were usable without edits.
+
+| Planner run | Images | First pass feasible | Repairs | Plan quality | Tokens in / out |
+|---|---|---|---|---|---|
+| 20261211T211438Z (executed plan) | 5 | 13/13 | 0 | **100%** | 8,445 / 1,803 |
+| 20261211T213316Z (same prompt + start pose) | 5 | 13/13 | 0 | **100%** | 8,508 / 1,786 |
+
+Both runs produced the same 13 actions, and these match the hand-written reference plan
+(`plans/preweighed_plan.json`) action for action.
+
+The first run reported a placeholder start pose (0, 0, 0°) because the prompt did not yet state
+the start coordinates. The second run's prompt adds them, and its output reports the true pose.
+
+Earlier planner runs for the longer 28-action version (fetching and weighing the salt, dumping,
+sink) were also 100% usable on the first pass (`results/mllm/20261211T100942Z`).
+
+## 4. Execution
+
+`lab_runtime/sequence.py::run_sequence` loads the plan, checks it, and maps each action onto robot
+skills in `lab_runtime/robot.py`.
+
+- **Driving:** A* base routes around inflated furniture. The robot turns in place in the aisle,
+  slides sideways, then drives straight in. A vessel holding water is driven at 0.12 m/s.
+- **Grasps:** the hand is aligned with the object, the fingers close, and then an assisted fixed
+  joint holds the object. Before release the fingers open.
+- **Pours:**
+  - Every tilt angle is planned with inverse kinematics (IK) before the arm moves, for both tilt
+    directions and five base distances.
+  - A clearance check runs during the pour.
+  - Water: the beaker is tilted over the cylinder. The pour succeeds if at least 97% of the water
+    arrives.
+  - Salt (the instructor's alignment rule): the tipping edge of the weigh container is placed over
+    the cylinder centre, then moved 0.5 cm back toward the non-pouring side. The container is also
+    slid along its edge so the salt pile is centred. The edge pivots on that point for the whole
+    tilt.
+- **Stirring rod:**
+  - The robot picks the lying rod top-down on its upper half (3.5 cm past its centre). It pulls
+    the rod back off the bench and turns it upright in the air.
+  - It carries the rod pulled in. Over the cylinder the hand rises to 1.25 m, so the rod tip
+    passes about 5.5 cm above the rim.
+  - It lowers the rod straight down into the cylinder centre. An overhead camera finds the rim
+    with segmentation and depth images, with 0.4 mm error.
+  - It makes 4 straight back-and-forth strokes of ±14 mm along the robot's sideways axis. The rod
+    surface stays 2 mm inside the glass on each side, so the rod sweeps 4.0 cm of the 4.4 cm inner
+    diameter.
+  - It lifts the rod straight out and lays it back on its rest.
+  - The whole stir path was checked offline before running: IK, the joint margins (at least
+    0.38 rad), and the rod and hand clearance to the glass.
+- **Dissolution** is a scripted rate model, not chemistry. A grain under the water surface
+  dissolves with a 60 s time constant, six times faster while stirring.
+- **Safety guard.** Every 0.5 s of simulation the run stops if any of these happens:
+  - water spilled above 0.5%
+  - any object not in the hand moved more than 2 cm
+  - a vessel tipped
+  - the rod left its level rest
 
 ## 5. Results
 
-**Status: steps 1–13 of the three-table sequence ran end to end in one recorded run. Steps 14–28 did not complete in the time available.**
-
-### Run 2, three-table sequence (`results/sequence_run/part1_run2_report.json`)
-
-| Step | Result |
-|---|---|
-| 1–4: fetch the water beaker from B to A | done. The full 100 mL beaker was carried and set down with **0.0 mL spilled** |
-| 5–8: fetch the salt container from B to A | done |
-| 9–10: weigh container onto the scale | done, placed within tolerance |
-| 11: tare | scale read **0.0000 g** |
-| 12–13: weigh 0.5844 g by slow pouring | the pour **overshot to 1.0195 g** (59 of 60 grains). A labeled, scripted correction returned 25 grains to the container, which stands in for removing excess with a spatula. Final reading **0.5875 g (+0.53%, 34 grains)** |
-| water spilled, steps 1–13 | 0.0 mL |
-| objects knocked over, steps 1–13 | none |
-
-### What failed, and the fixes made
-
-1. **Run 1, step 3:** about 1 mL of water left the water beaker while the robot carried it. Short base moves were forced to finish within 1 s, giving accelerations of about 1.5 m/s². **Fix:** a vessel holding water is now driven at 0.12 m/s and 12°/s with gentle acceleration. Run 2 then carried it with 0 mL spilled.
-2. **Run 2, step 13 (weighing):** once the tilt passed the grains' sliding angle, the single layer of grains avalanched out together. The stop rule (stop when the grains on the scale plus those in flight reach the target) came too late. Precise dispensing would need a way to meter the flow, for example a tapping motion or a narrower spout. That work is open.
-3. **Run 2, step 14:** the robot drove diagonally to the salt container's spot, and the held container hit the neighbouring water beaker, which tipped over. The safety guard stopped the run at once. **Fix:** the robot now backs out to the aisle, slides sideways, then drives straight in.
-4. **Part 2 (steps 14–28, restarted from the state after step 13):** the pour planner rejected the water pour before any motion, because the IK solution changed arm configuration partway through the tilt. Retrying with other base distances did not help. A third attempt also tried other starting arm configurations, and would only accept one if the vessel provably stayed upright on the way there. Every combination was rejected for the same reason, so the robot never moved. The next step would be to plan the pour as one continuous joint-space path, so the arm cannot switch configuration midway, instead of solving each tilt angle separately.
-
-### Earlier validated trials (previous bench layout, same physics)
-
-These cover the actions that come after step 13.
+**Task success: 13 / 13 steps** (one continuous recorded run of the MLLM plan, run
+`20261211T211531259340Z`, plan from planner run `20261211T211438Z`). The run took 21.3 min of
+simulated time and 2 h 39 min on the cloud GPU. The safety guard never stopped it.
 
 | Measurement | Result |
 |---|---|
-| Salt transfer, weigh container to vessel | 34/34 grains in 3 of 3 runs |
-| Water pour | 99.99 mL captured, 0.008 mL spilled |
-| Camera detection of the vessel opening | 1.1 mm error |
-| Clockwise stir at the wall | 1 cm smaller diameter than the opening; camera-guided centre |
-| Rod exit | the early version dragged the rod tip across the rim and tipped the vessel. Fixed with a straight base retreat (not re-verified in a full run) |
+| Water poured into the cylinder | 99.992 mL of 100.0 mL (12,499 of 12,500 particles) |
+| Water spilled | 0.008 mL (1 particle), during the water pour |
+| Salt poured into the cylinder | 0.5875 g of 0.5875 g (34 of 34 grains), none spilled |
+| Salt dissolved | 0.5875 g, all of it |
+| Final concentration | 0.1005 mol/L (target 0.1000, +0.54%) |
+| Stir | 4 straight strokes, ±14 mm (4.0 cm sweep in the 4.4 cm bore), 20.8 s of stirring |
+| Cylinder centre from the overhead camera | 0.37 mm from its true position |
+| Final positions | water beaker on its spot on table A, weigh container on the scale (reads 0.0000 g), rod on its rest beside the cylinder |
 
-The video (`artifacts/video/nacl_fallback.mp4`, 3.1 min) shows part 1 of the three-table sequence, then the earlier trial's salt transfer, water pour and stir. Each part is labeled on screen.
+| # | Action | Simulated time (s) |
+|---|---|---|
+| 1 | Go to table B | 32.1 |
+| 2 | Pick up the water beaker | 39.0 |
+| 3 | Go to table A | 97.5 |
+| 4 | Set the water beaker down on table A | 43.7 |
+| 5 | Pick up the water beaker | 39.6 |
+| 6 | Pour the water into the cylinder | 211.7 |
+| 7 | Set the water beaker down on table A | 95.5 |
+| 8 | Pick up the weigh container | 66.7 |
+| 9 | Pour the salt into the cylinder | 182.1 |
+| 10 | Set the weigh container down on the scale | 71.0 |
+| 11 | Pick up the stirring rod | 134.8 |
+| 12 | Stir: 4 back-and-forth strokes | 98.7 |
+| 13 | Set the stirring rod down on its rest | 158.2 |
 
-## 6. MLLM evaluation
+Demo video: `artifacts/video/nacl_mllm_full.mp4` (2 min 4 s; 2,788 frames played at about 10×
+simulated speed). It shows one continuous run from the start
+scene, with the current step and live measurements shown on screen.
 
-| Run | Images | First pass feasible | Repairs | Plan quality (actions kept) | Tokens in / out |
-|---|---|---|---|---|---|
-| 20261211T100942Z (three-table sequence) | 1 | 28/28 | 0 | 100% | 3,842 / 2,771 |
-| 20261211T092659Z (earlier 66-action protocol) | 7 | 66/66 | 0 | 100% | about 11k / 4.9k |
+### Scope versus the original task
 
-Claude's three-table plan matched the hand-written reference plan action for action, so the
-executed sequence is exactly the model's plan.
+The task: the robot starts in front of the workbench, visits other locations to collect materials,
+does the experiment at the workbench, and finishes by handling the waste.
 
-The planner harness itself had a failure on the way. Two earlier runs failed because of property
-order in the output schema: constrained decoding writes properties in schema order, and the old
-order derailed `place` actions. This was a harness bug, not a model error; reordering the
-properties fixed it.
+| Part of the task | In the final recorded run |
+|---|---|
+| Defined start in front of the workbench | yes: x = −3.5 m, y = −3.2 m, facing table A |
+| Collect materials from other locations | yes, one collection trip: the robot drives to table B and brings the water beaker back to the workbench. At the workbench the base moves between four work spots (the water spot, the cylinder, the scale and the rod rest). The salt is pre-weighed on the workbench scale, so the second trip of the longer version, for the salt container, is not needed. |
+| Experimental operations at the workbench | yes: pour the water, pour the salt, stir, put the tools back |
+| Handle the experimental waste | **not executed** |
 
-## 7. Limitations (honest accounting)
+**Waste handling:**
+- **Planned:** the longer 28-action version of the task ends by carrying the cylinder to table C,
+  emptying it into the dump tank, and putting it in the sink. Claude planned these steps correctly
+  (`results/mllm/20261211T100942Z`), and the executor has code paths for them.
+- **Not executed, because of the compute budget:** one full run takes about 2.5 h on a rented
+  cloud GPU.
+- **Not validated:** the dump and sink steps were never run with the final 15 cm cylinder, so they
+  are not claimed here.
 
-- **Grasps** are assisted fixed joints, not friction grasps.
-- **Dissolution** is scripted.
-- **Salt grains** are 2 mm, much coarser than real NaCl crystals. They do not collide with the water particles.
-- **Scale reading** is computed from simulated grain positions, not from contact forces.
-- **Weighing** overshot; the exact mass came from a labeled, scripted correction.
-- **Unfinished:** the full 28-step sequence was not completed in a single run.
-- **Collisions** between the arm and the scene are not checked in general; this caused the step-14 collision.
-- **Results:** one recorded trial per configuration. They do not establish repeatability.
+## 6. Experiments: what failed and the fixes
+
+Each fix was verified in a later run.
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Water pour rejected before any motion | the IK solution changed arm configuration partway through the tilt (joint 7 limit) | plan both tilt directions and several base distances before moving. Then 100 mL was poured with 0 mL spilled |
+| Water leaked through the beaker floor at the start | the particle floor plate reached into the table, so the beaker popped up | the beaker starts 7 mm higher; the particles are seeded 2 mm above the floor |
+| Carry unreachable for the side-gripped beaker | the arm extension was too short | 0.40 m extension for side grasps |
+| Rod could not reach into a 25 cm cylinder | arm workspace | cylinder resized to 15 cm (still holds 100 mL) |
+| Salt pour: 24/34 grains, then 29/34 | the grains rolled to the far wall; the pouring edge reached the aim point only above 60° of tilt | the instructor's alignment rule, the along-edge correction, a pivot on the lip at every angle, and re-planning from the actual base pose. Result: **34/34** |
+| Stir clipped the cylinder (moved it 53 mm) | the rod tip was below the rim while driving in | upright carry pulled in and high; the rod passes over the rim and goes straight down |
+| Rod pick failed | unseeded IK chose an arm configuration with joint 7 at its limit; the descent then failed and the arm shoved the base 12 cm | seeded rod-pick configuration, checked offline |
+| Stir path near a joint limit | planning down from the carry drifted joint 6 onto its 3.0 rad limit | plan outward from the best-conditioned stirring pose; pass height chosen automatically |
+| Weighing by pouring overshot (1.02 g instead of 0.58 g) | the single grain layer avalanched once past the sliding angle | scenario changed to pre-weighed salt on the tared scale |
+
+## 7. Limitations and possible improvements
+
+- **Grasps** are assisted fixed joints, not friction grasps. Improvement: contact-rich grasping
+  with tuned friction.
+- **Dissolution** is scripted. Salt grains are 2 mm and do not interact with the water particles.
+  Improvement: a particle-level solubility model.
+- **Scale reading** is computed from the simulated grain positions, not from contact forces.
+- **Metered dispensing** (weighing by pouring) is unsolved. Improvement: a tapping motion or a
+  narrow spout.
+- **MLLM role:** the model plans once, open loop. The prompt states the instructor's procedure,
+  so the plan-quality score measures grounding and correct skill use more than procedure
+  discovery. Improvements:
+  - a goal-only prompt, which measures how many repairs the model needs without the procedure
+  - camera-based step verification by the MLLM after each action, with re-planning on failure
+- **Motion planning** is per-skill IK with offline checks, not a general collision-aware planner.
+  Improvement: a sampling or optimisation planner over the full scene.
+- **Repeatability:** one recorded run of the final configuration. Repeated runs would establish a
+  success rate.
+- **Speed:** the simulation runs at about 0.13× real time because of the 12,500 particles at
+  480 Hz.
 
 ## 8. Files
 
-- **Code:** `lab_runtime/sequence.py`, `lab_runtime/robot.py`, `lab_runtime/scene.py`, `lab_runtime/liquid.py`, `lab_runtime/perception.py`
-- **Planner:** `scripts/mllm_plan.py --sequence`, `agent/sequence_prompt.md`
-- **Plans:** `plans/sequence_plan.json` (reference), `plans/mllm_sequence_plan.json` (Claude)
-- **MLLM results:** `results/mllm/<run>/` (request, raw plan, final plan, instruction, metrics)
-- **Run results:** `results/sequence_run/` (part 1 report and event log)
-- **Video:** `artifacts/video/nacl_fallback.mp4` (part 1 + earlier trial) and `artifacts/video/nacl_part1.mp4` (part 1 only)
+- **Scene:** `scenes/chemistry_lab_robot.usda`, `lab_runtime/scene.py`, `assets/glassware/`
+- **Planner:** `scripts/mllm_plan.py`, `agent/sequence_prompt_preweighed.md`
+- **MLLM runs:** `results/mllm/20261211T211438Z/`, `results/mllm/20261211T213316Z/` (request with
+  the full prompt, raw plan, final plan, instruction, metrics); screenshots in
+  `results/mllm/views_preweighed/`
+- **Plans:** `plans/mllm_preweighed_plan.json` (executed), `plans/preweighed_plan.json` (reference)
+- **Execution code:** `lab_runtime/sequence.py`, `lab_runtime/robot.py`, `lab_runtime/liquid.py`,
+  `lab_runtime/perception.py`
+- **Run results:** `results/sequence_run/mllm_full_report.json`, `results/sequence_run/mllm_full_events.json`
+- **Video:** `artifacts/video/nacl_mllm_full.mp4`

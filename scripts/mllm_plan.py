@@ -54,15 +54,26 @@ SEQUENCE_RULES = {
     'tare': 'zero the scale: `object` = scale, `container` = weigh_container already in scale_pan; hand empty, at table_a.',
     'weigh': 'holding `object` = salt_container at table_a, pour slowly into the tared `container` = weigh_container until the scale reads `mass_g` (0.5844).',
     'pour': 'pour the held `object` into `destination`: water_beaker -> cylinder or weigh_container -> cylinder at table_a (water first, then salt); cylinder -> dump_tank at table_c after stirring.',
-    'stir': 'holding `object` = stirring_rod at table_a, stir `destination` = cylinder for `cycles` circular rounds (5).',
+    'stir': 'holding `object` = stirring_rod at table_a, stir `destination` = cylinder with `cycles` straight back-and-forth strokes (4).',
 }
 
 
+# Pre-weighed scenario (user, 2026-12-11): the salt waits weighed on the tared scale; the task ends
+# once the solution is stirred and the rod is back on its rest. No salt container, tare or weigh.
+SEQ_SCENARIO = 'full'
+PREWEIGHED_RULES = {**{k: v for k, v in SEQUENCE_RULES.items() if k not in ('tare', 'weigh')},
+                    'pour': 'pour the held `object` into `destination`: water_beaker -> cylinder or weigh_container -> cylinder at table_a (water first, then salt).'}
+
+
 def sequence_prompt():
-    skills = '\n'.join(f'- {n}({", ".join(seq.FIELDS[n])}): {SEQUENCE_RULES[n]}' for n in seq.FIELDS)
-    slots = '\n'.join(f'- {k}: at {st}, for {o}' for k, (st, o) in seq.SLOTS.items())
-    return ((ROOT / 'agent/sequence_prompt.md').read_text().replace('{skills_table}', skills)
-            .replace('{objects}', ', '.join(seq.OBJECTS)).replace('{stations}', ', '.join(seq.STATIONS))
+    pre = SEQ_SCENARIO == 'preweighed'
+    rules = PREWEIGHED_RULES if pre else SEQUENCE_RULES
+    skills = '\n'.join(f'- {n}({", ".join(seq.FIELDS[n])}): {rules[n]}' for n in seq.FIELDS if n in rules)
+    unused = ('salt_container', 'A_salt_spot', 'sink_basin') if pre else ()
+    slots = '\n'.join(f'- {k}: at {st}, for {o}' for k, (st, o) in seq.SLOTS.items() if k not in unused)
+    template = 'agent/sequence_prompt_preweighed.md' if pre else 'agent/sequence_prompt.md'
+    return ((ROOT / template).read_text().replace('{skills_table}', skills)
+            .replace('{objects}', ', '.join(o for o in seq.OBJECTS if o not in unused)).replace('{stations}', ', '.join(seq.STATIONS))
             .replace('{slots_table}', slots))
 
 
@@ -155,7 +166,7 @@ def plan_quality(raw_actions, final_actions):
 
 def check(layout, actions):
     if layout is None:
-        r = seq.check_plan({'actions': actions})
+        r = seq.check_plan({'scenario': SEQ_SCENARIO, 'actions': actions})
         return {'success': r['success'], 'completed_actions': r['completed_actions'], 'total_actions': len(actions),
                 'error': r.get('error'), 'end_state': {k: r.get(k) for k in ('station', 'held', 'final_slots', 'milestones')}}
     result = simulate_protocol(layout, {'actions': actions})
@@ -230,7 +241,10 @@ def main():
     ap.add_argument('--out', default=str(ROOT / 'results/mllm'))
     ap.add_argument('--install', action='store_true', help='copy a successful final plan to plans/mllm_plan.json')
     ap.add_argument('--sequence', action='store_true', help='three-table sequence vocabulary (lab_runtime.sequence)')
+    ap.add_argument('--scenario', default='full', choices=['full', 'preweighed'], help='three-table scenario (with --sequence)')
     args = ap.parse_args()
+    global SEQ_SCENARIO
+    SEQ_SCENARIO = args.scenario
 
     layout, start = (None, None) if args.sequence else load_inputs()
     run = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
@@ -265,6 +279,7 @@ def main():
         history.append({'round': n, **{k: v for k, v in result.items() if k != 'end_state'}})
 
     save('final_plan.json', {'schema_version': 2, 'plan_id': f'mllm_{run}', 'mode': 'mllm_generated',
+                             **({'scenario': SEQ_SCENARIO} if args.sequence else {}),
                              'source': {'model': MODEL, 'run': run}, 'actions': plan['actions']})
     (out / 'instruction.md').write_text(instruction_markdown(plan))
     first = history[0]
@@ -279,7 +294,8 @@ def main():
     if args.install and result['success']:
         final = json.loads((out / 'final_plan.json').read_text())
         if args.sequence: final['instruction'] = plan['experiment_instruction']
-        (ROOT / ('plans/mllm_sequence_plan.json' if args.sequence else 'plans/mllm_plan.json')).write_text(json.dumps(final, indent=2))
+        name = ('plans/mllm_preweighed_plan.json' if SEQ_SCENARIO == 'preweighed' else 'plans/mllm_sequence_plan.json') if args.sequence else 'plans/mllm_plan.json'
+        (ROOT / name).write_text(json.dumps(final, indent=2))
     print(json.dumps({k: v for k, v in metrics.items() if k not in ('history', 'usage')}, indent=2))
     print('saved to', out)
     return 0 if result['success'] else 1
