@@ -260,21 +260,21 @@
     },
     {
       "id": "sink_station",
-      "area": "waste_handling",
+      "area": "sample_preparation",
       "kind": "sink",
       "position": [
-        3.65,
+        -1.1,
         -4.2,
-        0.45
+        0.465
       ],
       "size": [
-        1.7,
+        1.2,
         0.9,
-        0.9
+        0.93
       ],
       "interaction_pose": [
-        3.65,
-        -3.0,
+        -1.1,
+        -3.2,
         0.0
       ],
       "physics": {
@@ -448,8 +448,8 @@
     },
     "sink_station": {
       "xyz": [
-        3.65,
-        -3.0,
+        -1.1,
+        -3.2,
         0.0
       ],
       "yaw_deg": -90

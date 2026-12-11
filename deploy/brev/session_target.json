@@ -4,11 +4,17 @@
   "duration_limit_hours": 2,
   "backup_at_minutes": 100,
   "runtime_version_documented": "6.0.1",
-  "runtime_version_observed": null,
-  "instance_id": null,
+  "runtime_version_observed": "6.0.1-rc.7+release.42383.32955d8d.gl",
+  "instance_id": "r5bwhfj85",
   "hourly_price_observed": null,
-  "deployed": false,
+  "deployed": true,
   "automatic_shutdown_configured": false,
   "original_project_target": "configs/simulation_target.json",
-  "note": "Brev trial targets documented 6.0.1; previous robot research used 6.2. Recheck assets and APIs on the actual runtime."
+  "note": "Brev trial targets documented 6.0.1; previous robot research used 6.2. Recheck assets and APIs on the actual runtime.",
+  "gpu_observed": "NVIDIA L40S",
+  "driver_observed": "595.71.05",
+  "launchable_revision_observed": "d884909",
+  "startup_repair": "Resumed official compose build after Docker shutdown interrupted initial build; started streaming launcher with ACCEPT_EULA=Y",
+  "browser_stream_verified": true,
+  "browser_stream_evidence": "User confirmed Isaac Sim GUI visible"
 }

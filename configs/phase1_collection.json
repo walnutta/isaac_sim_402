@@ -1,0 +1,303 @@
+{
+  "mode": "simulator_prototype",
+  "scope": [
+    "collect beaker",
+    "collect graduated cylinder"
+  ],
+  "robot_model": "Ridgeback Franka with native planar-joint base drives",
+  "base_control": "bounded interpolation of x/y/yaw drive targets; not wheel control or ROS navigation",
+  "arm_control": "numerical IK from USD joint frames; angular drive targets in degrees",
+  "grasp_model": "finger collisions and friction on hollow vessel wall colliders; no attachment joint",
+  "scene_changes": {
+    "cabinet_shelf_top_m": 0.8,
+    "grasp_static_friction": 1.2,
+    "grasp_dynamic_friction": 1.0,
+    "finger_max_force_n": 30,
+    "beaker_model": {
+      "asset": "assets/glassware/beaker.usda",
+      "outer_diameter_m": 0.06,
+      "height_m": 0.15
+    },
+    "cylinder_model": {
+      "asset": "assets/glassware/graduated_cylinder.usda",
+      "tube_outer_diameter_m": 0.036,
+      "height_m": 0.25,
+      "foot_diameter_m": 0.07
+    },
+    "contact_offset_m": 0.001,
+    "solver_iterations": {
+      "position": 64,
+      "velocity": 16
+    }
+  },
+  "pickup_base_poses": {
+    "beaker": [
+      -4.0,
+      -2.4,
+      180
+    ],
+    "graduated_cylinder": [
+      -4.0,
+      -1.9,
+      180
+    ]
+  },
+  "placement_base_poses": {
+    "beaker": [
+      -3.75,
+      -3.4,
+      -90
+    ],
+    "graduated_cylinder": [
+      -3.15,
+      -3.4,
+      -90
+    ]
+  },
+  "placement_centers_m": {
+    "beaker": [
+      -3.75,
+      -4.05,
+      0.975
+    ],
+    "graduated_cylinder": [
+      -3.15,
+      -4.05,
+      1.025
+    ]
+  },
+  "limitations": [
+    "Open-shelf demonstration with approximate procedural glassware, not manufacturer CAD",
+    "IK and interpolation do not provide general arm collision avoidance",
+    "Base clearance currently checks the collection furniture and room only",
+    "Logged single trials do not establish repeatability or real-world feasibility"
+  ],
+  "grasp_strategies": {
+    "beaker": "overhead pinch",
+    "graduated_cylinder": "side pinch, upright transport"
+  },
+  "runtime_package": "lab_runtime",
+  "physical_plan": "plans/collection_plan.json",
+  "full_experiment": {
+    "chemistry_model": "analytical bookkeeping, not fluid/granular physics",
+    "homes": {
+      "beaker": [
+        -4.76,
+        -2.4,
+        0.875
+      ],
+      "graduated_cylinder": [
+        -4.76,
+        -1.9,
+        0.925
+      ],
+      "stirring_rod": [
+        -4.76,
+        -1.45,
+        0.91
+      ],
+      "nacl_bottle": [
+        -4.4,
+        3.0,
+        0.915
+      ],
+      "water_bottle": [
+        -4.4,
+        4.2,
+        0.915
+      ],
+      "weigh_boat": [
+        3.9,
+        3.4,
+        0.9125
+      ]
+    },
+    "workbench": {
+      "beaker": [
+        -3.75,
+        -4.05,
+        0.975
+      ],
+      "graduated_cylinder": [
+        -3.15,
+        -4.05,
+        1.025
+      ],
+      "stirring_rod": [
+        -4.35,
+        -4.05,
+        1.01
+      ],
+      "nacl_bottle": [
+        -2.65,
+        -4.05,
+        1.015
+      ],
+      "water_bottle": [
+        -2.25,
+        -4.05,
+        1.015
+      ],
+      "weigh_boat": [
+        -4.75,
+        -4.05,
+        0.9125
+      ]
+    },
+    "slots": {
+      "balance_pan": [
+        3.5,
+        3.4,
+        1.0525
+      ],
+      "reagent_pad": [
+        2.8,
+        3.4,
+        1.015
+      ]
+    },
+    "furniture_rects": [
+      [
+        -5.45,
+        -4.65,
+        -2.75,
+        -1.25
+      ],
+      [
+        -5.0,
+        -2.0,
+        -4.85,
+        -3.95
+      ],
+      [
+        -5.1,
+        -4.3,
+        2.45,
+        4.95
+      ],
+      [
+        2.4,
+        4.6,
+        3.25,
+        4.15
+      ],
+      [
+        -1.7,
+        -0.5,
+        -4.65,
+        -3.75
+      ],
+      [
+        4.425,
+        4.975,
+        -1.975,
+        -1.425
+      ]
+    ],
+    "base_drives": {
+      "linear_stiffness": 50000,
+      "linear_damping": 2200,
+      "max_force_n": 2000,
+      "position_tolerance_m": 0.035,
+      "linear_speed_m_s": 0.3,
+      "angular_speed_deg_s": 30
+    },
+    "assisted_grasp_objects": [
+      "stirring_rod",
+      "weigh_boat",
+      "nacl_bottle",
+      "water_bottle"
+    ],
+    "assisted_hand_contact_filter": true
+  },
+  "run_mode": "sequence",
+  "pour_trial": {
+    "volume_ml": 80,
+    "spacing_m": 0.002,
+    "tilt_deg": -120,
+    "outlet_height_m": 0.03,
+    "outlet_bias_m": 0.01,
+    "return_source": false,
+    "physics_hz": 480,
+    "capture_fraction": 0.99,
+    "max_spill_fraction": 0.005,
+    "max_retained_fraction": 0.005,
+    "tcp_tolerance_m": 0.002,
+    "grasp_model": "assisted fixed joint; collection-only friction grasp is a separate test",
+    "fluid_model": "GPU PBD; nominal density 1000 kg/m3; not calibrated water"
+  },
+  "solution_trial": {
+    "mass_g": 0.5844,
+    "water_ml": 100,
+    "max_concentration_error": 0.02,
+    "grain_friction": 0.35,
+    "boat_mass_kg": 0.15,
+    "boat_solver_iterations": 32,
+    "boat_max_depenetration_m_s": 0.1,
+    "grain_damping": 0.05,
+    "tilt_deg": -125,
+    "outlet_height_m": 0.03,
+    "outlet_bias_m": 0.0,
+    "outlet_tolerance_m": 0.004,
+    "slow_from_deg": 85,
+    "slow_step_seconds": 0.8,
+    "settle_frames": 30,
+    "min_capture_fraction": 1.0,
+    "dissolve_time_constant_s": 20.0,
+    "max_dissolve_s": 180.0,
+    "stir": true,
+    "stir_cycles": 3,
+    "stir_agitation": 4.0,
+    "dump": true,
+    "dump_tilt_deg": -120,
+    "dump_outlet_height_m": 0.04,
+    "dump_outlet_tolerance_m": 0.01,
+    "min_dump_fraction": 0.99,
+    "max_dump_spill_fraction": 0.005,
+    "sink": true,
+    "rod_position": [
+      -2.65,
+      -4.05,
+      1.01
+    ],
+    "stir_until_dissolved": true,
+    "stir_wall_clearance_m": 0.005,
+    "stir_lap_seconds": 3.0,
+    "shrink_grains": false,
+    "grain_model": "solid PBD particles in their own frictional system (no water collision), 2 mm, 2160 kg/m3; pre-weighed in the boat",
+    "dissolution_model": "scripted: a grain under the simulated water surface dissolves linearly; not chemistry"
+  },
+  "sequence": {
+    "water_ml": 100,
+    "jar_grains": 60,
+    "extra_furniture": [
+      [
+        -3.4,
+        -2.2,
+        -1.6,
+        -0.9
+      ],
+      [
+        -0.3,
+        0.5,
+        -4.45,
+        -3.75
+      ]
+    ],
+    "weigh_tilt_deg": -140,
+    "weigh_outlet_height_m": 0.025,
+    "weigh_step_seconds": 0.4,
+    "weigh_step_deg": 2.5,
+    "weigh_check_from_deg": 50,
+    "weigh_hold_s": 4.0,
+    "max_weigh_error": 0.05,
+    "max_spill_fraction": 0.03,
+    "min_dump_fraction": 0.99,
+    "stir_wall_clearance_m": 0.005,
+    "stir_lap_seconds": 3.0,
+    "stir_agitation": 6.0,
+    "dissolve_time_constant_s": 60.0,
+    "max_wait_after_stir_s": 60,
+    "notes": "Three-table sequence. Scale reading = nominal 1.2 g container + simulated grains in it - tare; dissolution scripted."
+  }
+}

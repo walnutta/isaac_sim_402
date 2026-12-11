@@ -1,0 +1,70 @@
+{
+  "experiment_instruction": {
+    "title": "Preparation of 100 mL of 0.1 mol/L Aqueous NaCl Solution",
+    "materials": [
+      "NaCl (solid, M = 58.44 g/mol) in reagent bottle",
+      "Water bottle (distilled water)",
+      "Analytical balance",
+      "Weigh boat (single use)",
+      "Beaker (>=150 mL)",
+      "Graduated cylinder (100 mL)",
+      "Stirring rod",
+      "Sink for rinsing",
+      "Waste bin"
+    ],
+    "steps": [
+      "Calculate the required mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g NaCl.",
+      "Collect the NaCl bottle from the chemical shelf and bring it to the balance station.",
+      "Place a clean weigh boat on the balance pan and tare the balance to zero.",
+      "Weigh 0.5844 g of NaCl into the weigh boat, then return the NaCl bottle to the chemical shelf.",
+      "Bring the water bottle to the workbench, and bring the beaker, graduated cylinder and stirring rod from the glassware cabinet to the workbench.",
+      "Carry the weigh boat with the NaCl to the workbench and tip all of the salt into the beaker.",
+      "Measure 90 mL of water with the graduated cylinder and pour it into the beaker.",
+      "Stir until all of the NaCl has dissolved.",
+      "Top the solution up to the 100 mL mark with water from the water bottle, then stir again to make it uniform.",
+      "Check that the beaker holds 100 mL of 0.1 mol/L NaCl and record the result.",
+      "Throw the empty weigh boat into the waste bin.",
+      "Empty the solution into the sink and rinse the beaker. Rinse the graduated cylinder and the stirring rod as well.",
+      "Return the glassware to the glassware cabinet and the water bottle to the chemical shelf."
+    ],
+    "safety_notes": [
+      "Wear safety goggles and a lab coat throughout.",
+      "NaCl is low hazard, but avoid contact with your eyes and wash your hands afterwards.",
+      "Handle glassware carefully. Report any breakage and do not pick up broken glass with bare hands.",
+      "Wipe up any spilled water right away to prevent slipping.",
+      "Dispose of the used weigh boat in the waste bin. Only pour dilute NaCl solution down the sink."
+    ]
+  },
+  "initial_robot_pose": {
+    "waypoint": "robot_start",
+    "x_m": -3.5,
+    "y_m": -3.2,
+    "yaw_deg": -90
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "nacl_bottle"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "balance_station"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "nacl_bottle",
+      "slot": "reagent_pad",
+      "mass_g": 0,
+      "volume_ml": 0
+    }
+  ],
+  "assumptions": []
+}

@@ -1,0 +1,276 @@
+{
+  "success": false,
+  "plan_source": "hand-authored baseline",
+  "plan_check": {
+    "success": true,
+    "completed_actions": 28,
+    "error": null,
+    "milestones": [
+      "water_beaker on table A",
+      "salt_container on table A",
+      "weigh_container on scale",
+      "tare",
+      "weigh",
+      "pour water",
+      "pour salt",
+      "stir",
+      "dump",
+      "cylinder in sink"
+    ],
+    "final_slots": {
+      "salt_container": "A_salt_spot",
+      "water_beaker": "A_water_spot",
+      "weigh_container": "scale_pan",
+      "stirring_rod": "A_rod_rest",
+      "cylinder": "sink_basin"
+    },
+    "held": null,
+    "station": "sink"
+  },
+  "total_actions": 28,
+  "completed_actions": 13,
+  "steps": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "description": "Go to table B",
+      "sim_start_s": 10.041666666666659,
+      "sim_end_s": 51.58333333333258,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "description": "Pick up the water beaker",
+      "sim_start_s": 51.58333333333258,
+      "sim_end_s": 89.70833333333479,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "description": "Go to table A",
+      "sim_start_s": 89.70833333333479,
+      "sim_end_s": 178.16666666666106,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "description": "Set the water beaker down on table A",
+      "sim_start_s": 178.16666666666106,
+      "sim_end_s": 222.16666666665105,
+      "water_spilled_total_ml": 0.0,
+      "position": [
+        -2.7499942779541016,
+        -4.0500168800354,
+        1.024999976158142
+      ]
+    },
+    {
+      "id": "a005",
+      "skill": "navigate",
+      "description": "Go to table B",
+      "sim_start_s": 222.16666666665105,
+      "sim_end_s": 262.83333333331313,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a006",
+      "skill": "pick",
+      "description": "Pick up the salt container",
+      "sim_start_s": 262.83333333331313,
+      "sim_end_s": 306.58333333333303,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a007",
+      "skill": "navigate",
+      "description": "Go to table A",
+      "sim_start_s": 306.58333333333303,
+      "sim_end_s": 350.9166666666865,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a008",
+      "skill": "place",
+      "description": "Set the salt container down on table A",
+      "sim_start_s": 350.9166666666865,
+      "sim_end_s": 394.1250000000395,
+      "water_spilled_total_ml": 0.0,
+      "position": [
+        -2.349907159805298,
+        -4.050075531005859,
+        0.9419999718666077
+      ]
+    },
+    {
+      "id": "a009",
+      "skill": "pick",
+      "description": "Pick up the weigh container",
+      "sim_start_s": 394.1250000000395,
+      "sim_end_s": 462.4583333334039,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "description": "Set the weigh container down on the scale",
+      "sim_start_s": 462.4583333334039,
+      "sim_end_s": 529.750000000077,
+      "water_spilled_total_ml": 0.0,
+      "position": [
+        -4.149788856506348,
+        -4.049508571624756,
+        0.9725000262260437
+      ]
+    },
+    {
+      "id": "a011",
+      "skill": "tare",
+      "description": "Tare the scale with the empty weigh container",
+      "sim_start_s": 529.750000000077,
+      "sim_end_s": 534.7500000000724,
+      "water_spilled_total_ml": 0.0,
+      "tare_g": 1.2,
+      "reading_g": 0.0
+    },
+    {
+      "id": "a012",
+      "skill": "pick",
+      "description": "Pick up the salt container",
+      "sim_start_s": 534.7500000000724,
+      "sim_end_s": 600.6666666666791,
+      "water_spilled_total_ml": 0.0
+    },
+    {
+      "id": "a013",
+      "skill": "weigh",
+      "description": "Pour salt slowly onto the scale until it reads 0.5844 g",
+      "reading_after_pour_g": 1.0195200000000002,
+      "excess_grains_returned": 25,
+      "reading_g": 0.58752,
+      "grains_in_container": 34,
+      "target_g": 0.5844,
+      "error_fraction": 0.0053388090349076175,
+      "note": "Pour overshot (grains avalanched once the tilt passed the sliding angle); excess returned to the salt container by a labeled, scripted correction standing in for a spatula."
+    }
+  ],
+  "models": {
+    "water": "GPU PBD particles, 2 mm, 100 mL",
+    "salt": "solid PBD grains, 2 mm, 2160 kg/m3, physical mass per grain",
+    "scale": "modeled load cell: nominal 1.2000 g container + simulated grains resting in it, minus tare",
+    "dissolution": "scripted rate model (not chemistry)",
+    "grasps": "assisted fixed joints after pregrasp alignment"
+  },
+  "run_id": "20261211T102031843452Z",
+  "grain_g": 0.01728,
+  "jar_grains": 60,
+  "particles": 12500,
+  "water_ml_initial": 100.0,
+  "water": {
+    "counts": {
+      "in_water_beaker": 12500,
+      "in_cylinder": 0,
+      "in_tank": 0,
+      "spilled": 0,
+      "in_flight": 0,
+      "lost": 0
+    },
+    "total": 12500,
+    "accounted": 12500,
+    "classification": "particle centers, 0.3 mm boundary tolerance",
+    "volume_ml": {
+      "in_water_beaker": 100.0,
+      "in_cylinder": 0.0,
+      "in_tank": 0.0,
+      "spilled": 0.0,
+      "in_flight": 0.0,
+      "lost": 0.0
+    }
+  },
+  "salt": {
+    "counts": {
+      "in_jar": 25,
+      "in_container": 34,
+      "in_cylinder": 0,
+      "in_tank": 0,
+      "spilled": 0,
+      "in_flight": 1,
+      "lost": 0
+    },
+    "amount": {
+      "in_jar": 0.432,
+      "in_container": 0.58752,
+      "in_cylinder": 0.0,
+      "in_tank": 0.0,
+      "spilled": 0.0,
+      "in_flight": 0.01728,
+      "lost": 0.0
+    },
+    "total": 60,
+    "accounted": 60,
+    "classification": "particle centers, 0.3 mm boundary tolerance"
+  },
+  "initial": {
+    "water": {
+      "counts": {
+        "in_water_beaker": 12500,
+        "in_cylinder": 0,
+        "in_tank": 0,
+        "spilled": 0,
+        "in_flight": 0,
+        "lost": 0
+      },
+      "total": 12500,
+      "accounted": 12500,
+      "classification": "particle centers, 0.3 mm boundary tolerance",
+      "volume_ml": {
+        "in_water_beaker": 100.0,
+        "in_cylinder": 0.0,
+        "in_tank": 0.0,
+        "spilled": 0.0,
+        "in_flight": 0.0,
+        "lost": 0.0
+      }
+    },
+    "salt": {
+      "counts": {
+        "in_jar": 60,
+        "in_container": 0,
+        "in_cylinder": 0,
+        "in_tank": 0,
+        "spilled": 0,
+        "in_flight": 0,
+        "lost": 0
+      },
+      "amount": {
+        "in_jar": 1.0368,
+        "in_container": 0.0,
+        "in_cylinder": 0.0,
+        "in_tank": 0.0,
+        "spilled": 0.0,
+        "in_flight": 0.0,
+        "lost": 0.0
+      },
+      "total": 60,
+      "accounted": 60,
+      "classification": "particle centers, 0.3 mm boundary tolerance"
+    }
+  },
+  "weighed_g": 0.58752,
+  "resumed_after_step": 12,
+  "weigh_correction": {
+    "id": "a013",
+    "skill": "weigh",
+    "description": "Pour salt slowly onto the scale until it reads 0.5844 g",
+    "reading_after_pour_g": 1.0195200000000002,
+    "excess_grains_returned": 25,
+    "reading_g": 0.58752,
+    "grains_in_container": 34,
+    "target_g": 0.5844,
+    "error_fraction": 0.0053388090349076175,
+    "note": "Pour overshot (grains avalanched once the tilt passed the sliding angle); excess returned to the salt container by a labeled, scripted correction standing in for a spatula."
+  },
+  "error": "Traceback (most recent call last):\n  File \"/workspace/phase1/lab_runtime/sequence.py\", line 312, in run_sequence\n    await c.go_station(c.station, LAB['slots'][slot]); await c.put(obj, LAB['slots'][slot])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/phase1/lab_runtime/robot.py\", line 522, in go_station\n    for x,y in route: await self.navigate(x,y,yaw)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/phase1/lab_runtime/robot.py\", line 197, in navigate\n    await self.frames_wait(1)\n  File \"/workspace/phase1/lab_runtime/robot.py\", line 469, in frames_wait\n    callback()\n  File \"/workspace/phase1/lab_runtime/sequence.py\", line 241, in progress\n    if moved > .02 or tilted: raise RuntimeError(f'{p} was disturbed: moved {moved*1000:.0f} mm, axis z {z[2]:.2f}')\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: graduated_cylinder was disturbed: moved 141 mm, axis z 0.41\n"
+}

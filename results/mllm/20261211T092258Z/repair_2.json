@@ -1,0 +1,78 @@
+{
+  "experiment_instruction": {
+    "title": "Preparation of 100 mL of 0.1 mol/L Aqueous NaCl Solution",
+    "materials": [
+      "NaCl (solid) in nacl_bottle",
+      "Distilled water in water_bottle",
+      "Analytical balance",
+      "Weigh boat (disposable)",
+      "Beaker",
+      "Graduated cylinder (100 mL)",
+      "Stirring rod",
+      "Sink for rinsing",
+      "Waste bin"
+    ],
+    "steps": [
+      "Calculate the required mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g NaCl.",
+      "Collect the NaCl bottle from the chemical shelf and set it on the reagent pad at the balance.",
+      "Place a clean weigh boat on the balance pan and tare the balance.",
+      "Weigh 0.5844 g of NaCl into the weigh boat, then return the NaCl bottle to the shelf.",
+      "Bring the water bottle, beaker, graduated cylinder, stirring rod and the weigh boat with the salt to the workbench.",
+      "Tip the weighed NaCl from the weigh boat into the beaker.",
+      "Measure 90 mL of water in the graduated cylinder and pour it into the beaker.",
+      "Stir until the salt is completely dissolved.",
+      "Top the beaker up to 100 mL with water, then stir again to make the solution uniform.",
+      "Check that the solution is 100 mL at 0.1 mol/L and record the result.",
+      "Dispose of the used weigh boat in the waste bin.",
+      "Return the water bottle to the shelf.",
+      "Empty the solution into the sink. Rinse the beaker, graduated cylinder and stirring rod, and return them to the glassware cabinet."
+    ],
+    "safety_notes": [
+      "Wear safety goggles, a lab coat and gloves.",
+      "NaCl is low hazard. Avoid eye contact and clean up any spills immediately.",
+      "Never weigh chemicals directly on the balance pan. Always use a weigh boat and tare the balance first.",
+      "Handle glassware carefully and report any chipped or broken glass.",
+      "Only dilute NaCl solution may go down the sink. Put solid consumables in the waste bin."
+    ]
+  },
+  "initial_robot_pose": {
+    "waypoint": "robot_start",
+    "x_m": -3.5,
+    "y_m": -3.2,
+    "yaw_deg": -90
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "nacl_bottle"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "balance_station"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "nacl_bottle",
+      "slot": "reagent_pad",
+      "mass_g": 0,
+      "volume_ml": 0
+    }
+  ],
+  "assumptions": [
+    "Place actions use the fields object, target and slot. The target is the station the robot is currently at.",
+    "NaCl molar mass is taken as 58.44 g/mol, and the balance dispenses exactly 0.5844 g.",
+    "90 mL of water is measured first to leave headroom. The beaker is then topped up to exactly 100 mL and stirred again before verification.",
+    "Bottles that are only handled from the outside (nacl_bottle, water_bottle) stay clean and can be returned without rinsing.",
+    "The graduated cylinder is empty after pouring, so it can be rinsed directly.",
+    "The weigh boat is empty after the transfer to the beaker, so it can be disposed of.",
+    "Where the screenshots are ambiguous about which table corresponds to which station, the object list and station ids are trusted."
+  ]
+}

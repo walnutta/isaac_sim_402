@@ -1,0 +1,70 @@
+{
+  "experiment_instruction": {
+    "title": "Preparation of 100 mL of 0.1 mol/L Aqueous NaCl Solution",
+    "materials": [
+      "NaCl (solid) in nacl_bottle",
+      "Distilled water in water_bottle",
+      "Analytical balance",
+      "Weigh boat (disposable)",
+      "Beaker",
+      "Graduated cylinder (100 mL)",
+      "Stirring rod",
+      "Sink for rinsing",
+      "Waste bin"
+    ],
+    "steps": [
+      "Calculate the required mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g NaCl.",
+      "Collect the NaCl bottle from the chemical shelf and set it on the reagent pad at the balance.",
+      "Place a clean weigh boat on the balance pan and tare the balance.",
+      "Weigh 0.5844 g of NaCl into the weigh boat, then return the NaCl bottle to the shelf.",
+      "Bring the water bottle, beaker, graduated cylinder, stirring rod and the weigh boat with salt to the workbench.",
+      "Tip the weighed NaCl from the weigh boat into the beaker.",
+      "Measure 90 mL of water in the graduated cylinder and pour it into the beaker.",
+      "Stir until the salt is completely dissolved.",
+      "Top up the beaker to 100 mL with water, then stir again to make the solution uniform.",
+      "Verify the solution (100 mL, 0.1 mol/L) and record the result.",
+      "Dispose of the used weigh boat in the waste bin.",
+      "Return the water bottle to the shelf.",
+      "Empty the solution into the sink, rinse the beaker, graduated cylinder and stirring rod, and return them to the glassware cabinet."
+    ],
+    "safety_notes": [
+      "Wear safety goggles, a lab coat and gloves.",
+      "NaCl is low hazard; avoid eye contact and clean up spills immediately.",
+      "Never weigh chemicals directly on the balance pan; always use a weigh boat and tare first.",
+      "Handle glassware carefully and report any chipped or broken glass.",
+      "Only dilute NaCl solution may go down the sink; put solid consumables in the waste bin."
+    ]
+  },
+  "initial_robot_pose": {
+    "waypoint": "robot_start",
+    "x_m": -3.5,
+    "y_m": -3.2,
+    "yaw_deg": -90
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "nacl_bottle"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "balance_station"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "nacl_bottle",
+      "slot": "reagent_pad",
+      "mass_g": 0,
+      "volume_ml": 0
+    }
+  ],
+  "assumptions": []
+}

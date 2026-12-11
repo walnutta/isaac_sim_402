@@ -1,0 +1,407 @@
+{
+  "experiment_instruction": {
+    "title": "Preparation of 100 mL of 0.1 mol/L Aqueous NaCl Solution",
+    "materials": [
+      "NaCl (solid) in nacl_bottle",
+      "Distilled water in water_bottle",
+      "Analytical balance",
+      "Weigh boat (disposable)",
+      "Beaker",
+      "Graduated cylinder (100 mL)",
+      "Stirring rod",
+      "Sink for rinsing",
+      "Waste bin"
+    ],
+    "steps": [
+      "Calculate the required mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g NaCl.",
+      "Collect the NaCl bottle from the chemical shelf and set it on the reagent pad at the balance.",
+      "Place a clean weigh boat on the balance pan and tare the balance.",
+      "Weigh 0.5844 g of NaCl into the weigh boat, then return the NaCl bottle to the shelf.",
+      "Bring the water bottle, beaker, graduated cylinder, stirring rod and the weigh boat with salt to the workbench.",
+      "Tip the weighed NaCl from the weigh boat into the beaker.",
+      "Measure 90 mL of water in the graduated cylinder and pour it into the beaker.",
+      "Stir until the salt is completely dissolved.",
+      "Top the beaker up to 100 mL with water, then stir again to make the solution uniform.",
+      "Verify the solution: 100 mL at 0.1 mol/L, and record the result.",
+      "Dispose of the used weigh boat in the waste bin.",
+      "Return the water bottle to the shelf.",
+      "Empty the solution into the sink. Rinse the beaker, graduated cylinder and stirring rod, and return them to the glassware cabinet."
+    ],
+    "safety_notes": [
+      "Wear safety goggles, a lab coat and gloves.",
+      "NaCl is low hazard; avoid getting it in your eyes, and clean up any spills immediately.",
+      "Do not weigh chemicals directly on the balance pan. Always use a weigh boat and tare first.",
+      "Handle glassware carefully. Report any chipped or broken glass.",
+      "Only dilute NaCl solution may go down the sink. Put the solid consumables in the waste bin."
+    ]
+  },
+  "initial_robot_pose": {
+    "waypoint": "robot_start",
+    "x_m": -3.5,
+    "y_m": -3.2,
+    "yaw_deg": -90
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "nacl_bottle"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "balance_station"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "nacl_bottle",
+      "destination": "balance_station",
+      "slot": "reagent_pad"
+    },
+    {
+      "id": "a005",
+      "skill": "pick",
+      "object": "weigh_boat"
+    },
+    {
+      "id": "a006",
+      "skill": "place",
+      "object": "weigh_boat",
+      "destination": "balance_station",
+      "slot": "balance_pan"
+    },
+    {
+      "id": "a007",
+      "skill": "tare",
+      "object": "balance",
+      "container": "weigh_boat"
+    },
+    {
+      "id": "a008",
+      "skill": "weigh",
+      "object": "nacl_bottle",
+      "container": "weigh_boat",
+      "mass_g": 0.5844
+    },
+    {
+      "id": "a009",
+      "skill": "pick",
+      "object": "nacl_bottle"
+    },
+    {
+      "id": "a010",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a011",
+      "skill": "return",
+      "object": "nacl_bottle"
+    },
+    {
+      "id": "a012",
+      "skill": "pick",
+      "object": "water_bottle"
+    },
+    {
+      "id": "a013",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a014",
+      "skill": "place",
+      "object": "water_bottle",
+      "destination": "workbench",
+      "slot": "workbench_water_bottle"
+    },
+    {
+      "id": "a015",
+      "skill": "navigate",
+      "target": "glassware_cabinet"
+    },
+    {
+      "id": "a016",
+      "skill": "pick",
+      "object": "beaker"
+    },
+    {
+      "id": "a017",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a018",
+      "skill": "place",
+      "object": "beaker",
+      "destination": "workbench",
+      "slot": "workbench_beaker"
+    },
+    {
+      "id": "a019",
+      "skill": "navigate",
+      "target": "glassware_cabinet"
+    },
+    {
+      "id": "a020",
+      "skill": "pick",
+      "object": "graduated_cylinder"
+    },
+    {
+      "id": "a021",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a022",
+      "skill": "place",
+      "object": "graduated_cylinder",
+      "destination": "workbench",
+      "slot": "workbench_graduated_cylinder"
+    },
+    {
+      "id": "a023",
+      "skill": "navigate",
+      "target": "glassware_cabinet"
+    },
+    {
+      "id": "a024",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a025",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a026",
+      "skill": "place",
+      "object": "stirring_rod",
+      "destination": "workbench",
+      "slot": "workbench_stirring_rod"
+    },
+    {
+      "id": "a027",
+      "skill": "navigate",
+      "target": "balance_station"
+    },
+    {
+      "id": "a028",
+      "skill": "pick",
+      "object": "weigh_boat"
+    },
+    {
+      "id": "a029",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a030",
+      "skill": "place",
+      "object": "weigh_boat",
+      "destination": "workbench",
+      "slot": "workbench_weigh_boat"
+    },
+    {
+      "id": "a031",
+      "skill": "transfer",
+      "object": "weigh_boat",
+      "destination": "beaker"
+    },
+    {
+      "id": "a032",
+      "skill": "measure",
+      "object": "water_bottle",
+      "tool": "graduated_cylinder",
+      "volume_ml": 90
+    },
+    {
+      "id": "a033",
+      "skill": "pour",
+      "object": "graduated_cylinder",
+      "destination": "beaker"
+    },
+    {
+      "id": "a034",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "beaker"
+    },
+    {
+      "id": "a035",
+      "skill": "adjust_volume",
+      "object": "water_bottle",
+      "destination": "beaker",
+      "volume_ml": 100
+    },
+    {
+      "id": "a036",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "beaker"
+    },
+    {
+      "id": "a037",
+      "skill": "verify_solution",
+      "object": "beaker",
+      "volume_ml": 100,
+      "molarity_mol_l": 0.1
+    },
+    {
+      "id": "a038",
+      "skill": "record_result",
+      "object": "beaker"
+    },
+    {
+      "id": "a039",
+      "skill": "pick",
+      "object": "weigh_boat"
+    },
+    {
+      "id": "a040",
+      "skill": "navigate",
+      "target": "waste_bin"
+    },
+    {
+      "id": "a041",
+      "skill": "dispose",
+      "object": "weigh_boat"
+    },
+    {
+      "id": "a042",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a043",
+      "skill": "pick",
+      "object": "water_bottle"
+    },
+    {
+      "id": "a044",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a045",
+      "skill": "return",
+      "object": "water_bottle"
+    },
+    {
+      "id": "a046",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a047",
+      "skill": "pick",
+      "object": "beaker"
+    },
+    {
+      "id": "a048",
+      "skill": "navigate",
+      "target": "sink_station"
+    },
+    {
+      "id": "a049",
+      "skill": "discard_solution",
+      "object": "beaker"
+    },
+    {
+      "id": "a050",
+      "skill": "rinse",
+      "object": "beaker"
+    },
+    {
+      "id": "a051",
+      "skill": "navigate",
+      "target": "glassware_cabinet"
+    },
+    {
+      "id": "a052",
+      "skill": "return",
+      "object": "beaker"
+    },
+    {
+      "id": "a053",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a054",
+      "skill": "pick",
+      "object": "graduated_cylinder"
+    },
+    {
+      "id": "a055",
+      "skill": "navigate",
+      "target": "sink_station"
+    },
+    {
+      "id": "a056",
+      "skill": "rinse",
+      "object": "graduated_cylinder"
+    },
+    {
+      "id": "a057",
+      "skill": "navigate",
+      "target": "glassware_cabinet"
+    },
+    {
+      "id": "a058",
+      "skill": "return",
+      "object": "graduated_cylinder"
+    },
+    {
+      "id": "a059",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a060",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a061",
+      "skill": "navigate",
+      "target": "sink_station"
+    },
+    {
+      "id": "a062",
+      "skill": "rinse",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a063",
+      "skill": "navigate",
+      "target": "glassware_cabinet"
+    },
+    {
+      "id": "a064",
+      "skill": "return",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a065",
+      "skill": "navigate",
+      "target": "robot_start"
+    }
+  ],
+  "assumptions": [
+    "The object list and slot definitions are authoritative. Where the screenshots are ambiguous about which table is which station, the listed station ids are trusted.",
+    "The place action's station is given in the 'destination' field, because the schema's 'target' field only accepts navigation station ids. That field holds the same value as the station the robot is at.",
+    "The molar mass of NaCl is 58.44 g/mol. The balance dispenses exactly 0.5844 g.",
+    "90 mL is measured first so the beaker has headroom. The volume is then topped up to exactly 100 mL with the water bottle and stirred again before verification.",
+    "Bottles touched only from the outside (nacl_bottle, water_bottle) are not dirtied and can be returned without rinsing.",
+    "The graduated cylinder is empty after pouring, so it can be rinsed directly.",
+    "The weigh boat is empty after the transfer to the beaker, so it can be disposed of."
+  ]
+}

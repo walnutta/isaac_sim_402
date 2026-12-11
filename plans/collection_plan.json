@@ -1,0 +1,14 @@
+{
+  "plan_id": "collect_two_vessels_v1",
+  "mode": "physical_collection_prototype",
+  "actions": [
+    {"id":"c01","skill":"navigate","target":"glassware_cabinet","object":"beaker"},
+    {"id":"c02","skill":"pick","object":"beaker"},
+    {"id":"c03","skill":"navigate","target":"workbench","object":"beaker"},
+    {"id":"c04","skill":"place","target":"workbench","object":"beaker"},
+    {"id":"c05","skill":"navigate","target":"glassware_cabinet","object":"graduated_cylinder"},
+    {"id":"c06","skill":"pick","object":"graduated_cylinder"},
+    {"id":"c07","skill":"navigate","target":"workbench","object":"graduated_cylinder"},
+    {"id":"c08","skill":"place","target":"workbench","object":"graduated_cylinder"}
+  ]
+}

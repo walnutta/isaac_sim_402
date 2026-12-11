@@ -21,13 +21,15 @@
     "id": "nacl_bottle",
     "source": "procedural proxy",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Runtime replaces baseline proxy with approximate procedural geometry. Full workflow remains under live validation.",
+    "runtime_source": "lab_runtime/scene.py:prepare_experiment_scene"
   },
   {
     "id": "water_bottle",
     "source": "procedural proxy",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Runtime replaces baseline proxy with approximate procedural geometry. Full workflow remains under live validation.",
+    "runtime_source": "lab_runtime/scene.py:prepare_experiment_scene"
   },
   {
     "id": "balance_station",
@@ -45,37 +47,41 @@
     "id": "sink_station",
     "source": "procedural proxy",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Runtime replaces baseline proxy with approximate procedural geometry. Full workflow remains under live validation.",
+    "runtime_source": "lab_runtime/scene.py:prepare_experiment_scene"
   },
   {
     "id": "waste_bin",
     "source": "procedural proxy",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Runtime replaces baseline proxy with approximate procedural geometry. Full workflow remains under live validation.",
+    "runtime_source": "lab_runtime/scene.py:prepare_experiment_scene"
   },
   {
     "id": "beaker",
-    "source": "procedural proxy",
+    "source": "assets/glassware/beaker.usda",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Hollow procedural mesh with compound wall colliders and 80 g assumed mass. Individual physical collection trials observed; full workflow not validated."
   },
   {
     "id": "graduated_cylinder",
-    "source": "procedural proxy",
+    "source": "assets/glassware/graduated_cylinder.usda",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Hollow procedural mesh with compound wall colliders and 80 g assumed mass. Individual physical collection trials observed; full workflow not validated."
   },
   {
     "id": "stirring_rod",
     "source": "procedural proxy",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Cylindrical rod, assumed 15 g mass. Full workflow uses an explicitly assisted fixed-joint grasp; friction grasp failed.",
+    "runtime_source": "lab_runtime/scene.py"
   },
   {
     "id": "weigh_boat",
     "source": "procedural proxy",
     "ready_for_simulation": false,
-    "notes": "Replace or refine mesh, collider, rigid-body/grasp settings as appropriate"
+    "notes": "Runtime replaces baseline proxy with approximate procedural geometry. Full workflow remains under live validation.",
+    "runtime_source": "lab_runtime/scene.py:prepare_experiment_scene"
   },
   {
     "id": "ridgeback_franka",

@@ -1,0 +1,207 @@
+{
+  "experiment_instruction": {
+    "title": "Preparation and disposal of 100 mL of 0.1 mol/L aqueous NaCl solution",
+    "materials": [
+      "Water beaker containing 100 mL of water (table B)",
+      "Salt container with NaCl (table B)",
+      "Cylinder used as the mixing vessel (table A)",
+      "Calibrated scale (table A)",
+      "Empty weigh container (table A, beside the scale)",
+      "Stirring rod on its rest (table A)",
+      "Liquid dump tank (table C)",
+      "Sink (next to table C)"
+    ],
+    "steps": [
+      "Calculate the required mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g NaCl.",
+      "Go to table B, pick up the water beaker, bring it to table A and set it on the water spot.",
+      "Return to table B, pick up the salt container, bring it to table A and set it on the salt spot.",
+      "Place the empty weigh container on the scale pan and tare the scale to zero.",
+      "Pick up the salt container and slowly pour salt into the weigh container until the scale reads 0.5844 g, then set the salt container back on its spot.",
+      "Pick up the water beaker, pour all 100 mL of water into the cylinder, then set the beaker back on its spot.",
+      "Pick up the weigh container, pour the weighed salt into the water in the cylinder, then put the weigh container back on the scale pan.",
+      "Pick up the stirring rod, stir the solution in the cylinder with 5 circular rounds until the salt dissolves, then lay the rod back on its rest.",
+      "Carry the cylinder to table C and empty the solution into the liquid dump tank.",
+      "Place the empty cylinder in the sink for cleaning."
+    ],
+    "safety_notes": [
+      "Wear safety goggles, a lab coat and gloves throughout the experiment.",
+      "Pour salt slowly near the target mass to avoid overshooting; do not return excess salt to the stock container.",
+      "Add the salt to the water (water first), and stir gently to avoid splashing.",
+      "Keep the scale clean and dry; wipe up any spilled salt or water immediately.",
+      "Dispose of the solution only into the designated dump tank, never directly down the sink.",
+      "Carry glassware with both care and a firm grip; report any breakage to the instructor."
+    ]
+  },
+  "initial_robot_pose": {
+    "waypoint": "between_table_a_and_table_b",
+    "x_m": 0.0,
+    "y_m": 0.0,
+    "yaw_deg": 0.0
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a005",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a006",
+      "skill": "pick",
+      "object": "salt_container"
+    },
+    {
+      "id": "a007",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a008",
+      "skill": "place",
+      "object": "salt_container",
+      "slot": "A_salt_spot"
+    },
+    {
+      "id": "a009",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a011",
+      "skill": "tare",
+      "object": "scale",
+      "container": "weigh_container"
+    },
+    {
+      "id": "a012",
+      "skill": "pick",
+      "object": "salt_container"
+    },
+    {
+      "id": "a013",
+      "skill": "weigh",
+      "object": "salt_container",
+      "container": "weigh_container",
+      "mass_g": 0.5844
+    },
+    {
+      "id": "a014",
+      "skill": "place",
+      "object": "salt_container",
+      "slot": "A_salt_spot"
+    },
+    {
+      "id": "a015",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a016",
+      "skill": "pour",
+      "object": "water_beaker",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a017",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a018",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a019",
+      "skill": "pour",
+      "object": "weigh_container",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a020",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a021",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a022",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "cylinder",
+      "cycles": 5
+    },
+    {
+      "id": "a023",
+      "skill": "place",
+      "object": "stirring_rod",
+      "slot": "A_rod_rest"
+    },
+    {
+      "id": "a024",
+      "skill": "pick",
+      "object": "cylinder"
+    },
+    {
+      "id": "a025",
+      "skill": "navigate",
+      "target": "table_c"
+    },
+    {
+      "id": "a026",
+      "skill": "pour",
+      "object": "cylinder",
+      "destination": "dump_tank"
+    },
+    {
+      "id": "a027",
+      "skill": "navigate",
+      "target": "sink"
+    },
+    {
+      "id": "a028",
+      "skill": "place",
+      "object": "cylinder",
+      "slot": "sink_basin"
+    }
+  ],
+  "assumptions": [
+    "The exact metric start pose is not given; the robot is assumed to start at a waypoint between table A and table B with coordinates (0, 0) and yaw 0 deg as placeholders; the first action is a navigate to table_b, so the robot is not already at that station.",
+    "The screenshot shows a cylinder and a small white cup on the tan foreground table and a beaker-like item, scale and rod on a back table; the station labels cannot be confirmed from the image, so the object/station lists in the task description are trusted (cylinder, stirring rod, scale and weigh container on table A; salt container and water beaker on table B; dump tank on table C).",
+    "The weigh container initially stands beside the scale (not in the scale_pan) and must be picked and placed into scale_pan before taring.",
+    "The cylinder can be picked up directly from table A without a dedicated table A slot, and it stays in place on table A while water and salt are poured in and while stirring.",
+    "The water beaker holds exactly 100 mL, so the final volume is taken as 100 mL and the concentration as 0.1 mol/L (the volume change from dissolving 0.5844 g NaCl is neglected).",
+    "The robot is allowed to carry the cylinder from table C to the sink, so no extra pick is needed between pouring into the dump tank and placing it in sink_basin."
+  ]
+}

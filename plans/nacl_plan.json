@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "plan_id": "nacl_100ml_v2",
-  "mode": "offline_symbolic_prototype",
+  "plan_id": "nacl_100ml_full_v3",
+  "mode": "physical_manipulation_with_analytical_chemistry",
   "actions": [
     {
       "id": "a001",
@@ -70,285 +70,287 @@
       "slot": "workbench_stirring_rod"
     },
     {
-      "id": "a013",
       "skill": "navigate",
-      "target": "chemical_shelf"
+      "target": "chemical_shelf",
+      "id": "a013"
     },
     {
-      "id": "a014",
       "skill": "pick",
-      "object": "water_bottle"
+      "object": "nacl_bottle",
+      "id": "a014"
     },
     {
-      "id": "a015",
       "skill": "navigate",
-      "target": "workbench"
+      "target": "workbench",
+      "id": "a015"
     },
     {
-      "id": "a016",
+      "skill": "place",
+      "object": "nacl_bottle",
+      "target": "workbench",
+      "slot": "workbench_nacl_bottle",
+      "id": "a016"
+    },
+    {
+      "skill": "navigate",
+      "target": "chemical_shelf",
+      "id": "a017"
+    },
+    {
+      "skill": "pick",
+      "object": "water_bottle",
+      "id": "a018"
+    },
+    {
+      "skill": "navigate",
+      "target": "workbench",
+      "id": "a019"
+    },
+    {
       "skill": "place",
       "object": "water_bottle",
       "target": "workbench",
-      "slot": "workbench_water_bottle"
+      "slot": "workbench_water_bottle",
+      "id": "a020"
     },
     {
-      "id": "a017",
       "skill": "navigate",
-      "target": "chemical_shelf"
+      "target": "workbench",
+      "id": "a021"
     },
     {
-      "id": "a018",
       "skill": "pick",
-      "object": "nacl_bottle"
+      "object": "nacl_bottle",
+      "id": "a022"
     },
     {
-      "id": "a019",
       "skill": "navigate",
-      "target": "balance_station"
+      "target": "balance_station",
+      "id": "a023"
     },
     {
-      "id": "a020",
       "skill": "place",
       "object": "nacl_bottle",
       "target": "balance_station",
-      "slot": "reagent_pad"
+      "slot": "reagent_pad",
+      "id": "a024"
     },
     {
-      "id": "a021",
+      "id": "a025",
       "skill": "pick",
       "object": "weigh_boat"
     },
     {
-      "id": "a022",
+      "id": "a026",
       "skill": "place",
       "object": "weigh_boat",
       "target": "balance_station",
       "slot": "balance_pan"
     },
     {
-      "id": "a023",
+      "id": "a027",
       "skill": "tare",
       "object": "balance",
       "container": "weigh_boat"
     },
     {
-      "id": "a024",
+      "id": "a028",
       "skill": "weigh",
       "object": "nacl_bottle",
       "container": "weigh_boat",
       "mass_g": 0.5844
     },
     {
-      "id": "a025",
+      "id": "a029",
       "skill": "navigate",
       "target": "balance_station"
     },
     {
-      "id": "a026",
+      "id": "a030",
       "skill": "pick",
       "object": "weigh_boat"
     },
     {
-      "id": "a027",
+      "id": "a031",
       "skill": "navigate",
       "target": "workbench"
     },
     {
-      "id": "a028",
+      "id": "a032",
       "skill": "place",
       "object": "weigh_boat",
       "target": "workbench",
       "slot": "workbench_weigh_boat"
     },
     {
-      "id": "a029",
+      "id": "a033",
       "skill": "transfer",
       "object": "weigh_boat",
       "destination": "beaker"
     },
     {
-      "id": "a030",
+      "id": "a034",
       "skill": "measure",
       "object": "water_bottle",
       "tool": "graduated_cylinder",
       "volume_ml": 80.0
     },
     {
-      "id": "a031",
+      "id": "a035",
       "skill": "pour",
       "object": "graduated_cylinder",
       "destination": "beaker"
     },
     {
-      "id": "a032",
+      "id": "a036",
       "skill": "stir",
       "object": "stirring_rod",
       "destination": "beaker"
     },
     {
-      "id": "a033",
+      "id": "a037",
       "skill": "adjust_volume",
       "object": "water_bottle",
       "destination": "beaker",
       "volume_ml": 100.0
     },
     {
-      "id": "a034",
+      "id": "a038",
       "skill": "stir",
       "object": "stirring_rod",
       "destination": "beaker"
     },
     {
-      "id": "a035",
+      "id": "a039",
       "skill": "verify_solution",
       "object": "beaker",
       "volume_ml": 100.0,
       "molarity_mol_l": 0.1
     },
     {
-      "id": "a036",
+      "id": "a040",
       "skill": "record_result",
       "object": "beaker"
     },
     {
-      "id": "a037",
-      "skill": "pick",
-      "object": "weigh_boat"
-    },
-    {
-      "id": "a038",
-      "skill": "navigate",
-      "target": "waste_bin"
-    },
-    {
-      "id": "a039",
-      "skill": "dispose",
-      "object": "weigh_boat"
-    },
-    {
-      "id": "a040",
-      "skill": "navigate",
-      "target": "workbench"
-    },
-    {
       "id": "a041",
       "skill": "pick",
-      "object": "beaker"
+      "object": "weigh_boat"
     },
     {
       "id": "a042",
       "skill": "navigate",
-      "target": "sink_station"
+      "target": "waste_bin"
     },
     {
       "id": "a043",
-      "skill": "discard_solution",
-      "object": "beaker"
+      "skill": "dispose",
+      "object": "weigh_boat"
     },
     {
       "id": "a044",
-      "skill": "rinse",
-      "object": "beaker"
-    },
-    {
-      "id": "a045",
-      "skill": "navigate",
-      "target": "glassware_cabinet"
-    },
-    {
-      "id": "a046",
-      "skill": "return",
-      "object": "beaker"
-    },
-    {
-      "id": "a047",
       "skill": "navigate",
       "target": "workbench"
     },
     {
-      "id": "a048",
+      "id": "a045",
       "skill": "pick",
-      "object": "graduated_cylinder"
+      "object": "beaker"
     },
     {
-      "id": "a049",
+      "id": "a046",
       "skill": "navigate",
       "target": "sink_station"
     },
     {
-      "id": "a050",
-      "skill": "rinse",
-      "object": "graduated_cylinder"
+      "id": "a047",
+      "skill": "discard_solution",
+      "object": "beaker"
     },
     {
-      "id": "a051",
+      "id": "a048",
+      "skill": "rinse",
+      "object": "beaker"
+    },
+    {
+      "id": "a049",
       "skill": "navigate",
       "target": "glassware_cabinet"
     },
     {
-      "id": "a052",
+      "id": "a050",
       "skill": "return",
+      "object": "beaker"
+    },
+    {
+      "id": "a051",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a052",
+      "skill": "pick",
       "object": "graduated_cylinder"
     },
     {
       "id": "a053",
       "skill": "navigate",
-      "target": "workbench"
+      "target": "sink_station"
     },
     {
       "id": "a054",
-      "skill": "pick",
-      "object": "stirring_rod"
+      "skill": "rinse",
+      "object": "graduated_cylinder"
     },
     {
       "id": "a055",
       "skill": "navigate",
-      "target": "sink_station"
+      "target": "glassware_cabinet"
     },
     {
       "id": "a056",
-      "skill": "rinse",
-      "object": "stirring_rod"
+      "skill": "return",
+      "object": "graduated_cylinder"
     },
     {
       "id": "a057",
       "skill": "navigate",
-      "target": "glassware_cabinet"
+      "target": "workbench"
     },
     {
       "id": "a058",
-      "skill": "return",
+      "skill": "pick",
       "object": "stirring_rod"
     },
     {
       "id": "a059",
       "skill": "navigate",
-      "target": "balance_station"
+      "target": "sink_station"
     },
     {
       "id": "a060",
-      "skill": "pick",
-      "object": "nacl_bottle"
+      "skill": "rinse",
+      "object": "stirring_rod"
     },
     {
       "id": "a061",
       "skill": "navigate",
-      "target": "chemical_shelf"
+      "target": "glassware_cabinet"
     },
     {
       "id": "a062",
       "skill": "return",
-      "object": "nacl_bottle"
+      "object": "stirring_rod"
     },
     {
       "id": "a063",
       "skill": "navigate",
-      "target": "workbench"
+      "target": "balance_station"
     },
     {
       "id": "a064",
       "skill": "pick",
-      "object": "water_bottle"
+      "object": "nacl_bottle"
     },
     {
       "id": "a065",
@@ -358,10 +360,30 @@
     {
       "id": "a066",
       "skill": "return",
-      "object": "water_bottle"
+      "object": "nacl_bottle"
     },
     {
       "id": "a067",
+      "skill": "navigate",
+      "target": "workbench"
+    },
+    {
+      "id": "a068",
+      "skill": "pick",
+      "object": "water_bottle"
+    },
+    {
+      "id": "a069",
+      "skill": "navigate",
+      "target": "chemical_shelf"
+    },
+    {
+      "id": "a070",
+      "skill": "return",
+      "object": "water_bottle"
+    },
+    {
+      "id": "a071",
       "skill": "navigate",
       "target": "robot_start"
     }

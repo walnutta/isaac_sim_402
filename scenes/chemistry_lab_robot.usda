@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@chemistry_lab.usda@]
+)
+over "World"
+{
+    def Xform "Robot"
+    {
+        double3 xformOp:translate = (-3.5, -3.2, 0.1)
+        float xformOp:rotateZ = -90
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        def Xform "Asset" (
+            prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd@
+        )
+        {
+        }
+    }
+}

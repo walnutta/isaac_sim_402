@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "plan_id": "mllm_20261211T100942Z",
+  "mode": "mllm_generated",
+  "source": {
+    "model": "claude-opus-5-5",
+    "run": "20261211T100942Z"
+  },
+  "actions": [
+    {
+      "id": "a001",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a002",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a003",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a004",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a005",
+      "skill": "navigate",
+      "target": "table_b"
+    },
+    {
+      "id": "a006",
+      "skill": "pick",
+      "object": "salt_container"
+    },
+    {
+      "id": "a007",
+      "skill": "navigate",
+      "target": "table_a"
+    },
+    {
+      "id": "a008",
+      "skill": "place",
+      "object": "salt_container",
+      "slot": "A_salt_spot"
+    },
+    {
+      "id": "a009",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a010",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a011",
+      "skill": "tare",
+      "object": "scale",
+      "container": "weigh_container"
+    },
+    {
+      "id": "a012",
+      "skill": "pick",
+      "object": "salt_container"
+    },
+    {
+      "id": "a013",
+      "skill": "weigh",
+      "object": "salt_container",
+      "container": "weigh_container",
+      "mass_g": 0.5844
+    },
+    {
+      "id": "a014",
+      "skill": "place",
+      "object": "salt_container",
+      "slot": "A_salt_spot"
+    },
+    {
+      "id": "a015",
+      "skill": "pick",
+      "object": "water_beaker"
+    },
+    {
+      "id": "a016",
+      "skill": "pour",
+      "object": "water_beaker",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a017",
+      "skill": "place",
+      "object": "water_beaker",
+      "slot": "A_water_spot"
+    },
+    {
+      "id": "a018",
+      "skill": "pick",
+      "object": "weigh_container"
+    },
+    {
+      "id": "a019",
+      "skill": "pour",
+      "object": "weigh_container",
+      "destination": "cylinder"
+    },
+    {
+      "id": "a020",
+      "skill": "place",
+      "object": "weigh_container",
+      "slot": "scale_pan"
+    },
+    {
+      "id": "a021",
+      "skill": "pick",
+      "object": "stirring_rod"
+    },
+    {
+      "id": "a022",
+      "skill": "stir",
+      "object": "stirring_rod",
+      "destination": "cylinder",
+      "cycles": 5
+    },
+    {
+      "id": "a023",
+      "skill": "place",
+      "object": "stirring_rod",
+      "slot": "A_rod_rest"
+    },
+    {
+      "id": "a024",
+      "skill": "pick",
+      "object": "cylinder"
+    },
+    {
+      "id": "a025",
+      "skill": "navigate",
+      "target": "table_c"
+    },
+    {
+      "id": "a026",
+      "skill": "pour",
+      "object": "cylinder",
+      "destination": "dump_tank"
+    },
+    {
+      "id": "a027",
+      "skill": "navigate",
+      "target": "sink"
+    },
+    {
+      "id": "a028",
+      "skill": "place",
+      "object": "cylinder",
+      "slot": "sink_basin"
+    }
+  ]
+}

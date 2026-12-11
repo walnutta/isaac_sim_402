@@ -1,13 +1,15 @@
-# Prepare nominal 100 mL of 0.1 M NaCl (simulation)
+# Prepare nominal 100 mL of 0.1 M NaCl in the simulation
 
 Target salt mass: 0.1 mol/L x 0.100 L x 58.44 g/mol = 0.5844 g.
 
-1. Bring the beaker, cylinder, rod and water bottle to individual workbench slots.
-2. Bring NaCl to the balance reagent pad. Put the weigh boat on the balance pan, tare, and symbolically dispense 0.5844 g.
-3. Carry the boat to its workbench slot and transfer its salt to the beaker.
-4. Measure 80 mL water into the cylinder, pour into the beaker, and stir to a symbolic dissolved state.
-5. Add water using an abstract final-solution-volume measurement to reach 100 mL, then stir again. This is not inferred from a beaker reading or from adding 100 mL water.
-6. Verify modeled mass, final volume and mixing; record the result before cleanup.
-7. Dispose of the empty boat. Carry the beaker to the sink and symbolically discard the recorded solution, rinse, and return it. Rinse and return the cylinder and rod. Return bottles and robot to their starting locations.
+1. Collect the beaker, graduated cylinder, stirring rod, NaCl bottle and distilled-water bottle at their individual workbench slots.
+2. Carry NaCl to the balance. Put the weigh boat on the balance pan, tare it and model dispensing 0.5844 g NaCl.
+3. Carry the boat to the workbench and transfer its modeled salt into the beaker.
+4. Model measuring 80 mL distilled water in the graduated cylinder, pouring it into the beaker and stirring to a mixed state.
+5. Adjust modeled final solution volume to 100 mL, then mix again. This is an explicit analytical final-volume operation, not a measured addition of 100 mL water and not a reading from the beaker. No calibrated volumetric apparatus is physically simulated.
+6. Verify modeled salt mass, final volume and mixing. Record 0.1 M before emptying the solution for cleanup.
+7. Carry and dispose of the empty weigh boat in the open bin. Carry the beaker to the sink, model emptying and rinsing, and return it to storage. Rinse and return the cylinder and rod. Return reagent bottles and the robot to their starting locations.
 
-All chemistry, dispensing, volume adjustment and cleaning are symbolic. Internal one-arm grasp/use/release motions are omitted. Storage is open and bottles are uncapped. No liquid, powder, dissolution or physical motion is validated. Sink disposal is a simulation policy only. The result is recorded rather than retained in a sample vessel.
+The full plan has 71 primitive actions. Physical handling uses the robot, rigid bodies and finger contacts; chemical quantities and cleaning effects use analytical bookkeeping. Demonstration macros tilt vessels, move the rod and position objects at the sink; their success must be checked live. Rod, weigh-boat and reagent-bottle grasps use a disclosed fixed physics joint. Force-based weighing, physical salt/water transfer, washing effects, bottle cap manipulation and fluid/granular simulation are unfinished. Visible content meshes are illustrations of model state, not sensed quantities. Sink disposal is a simulation policy, not real laboratory disposal advice. This demonstrates a nominal concentration calculation, not calibrated analytical preparation.
+
+The full runner is under live validation. Consult experiment_report.json for actual progress and failures. A paused/recovered run must not be reported as an uninterrupted successful experiment.

@@ -1,0 +1,1056 @@
+[
+  {
+    "event": "action_started",
+    "action_id": "a001",
+    "skill": "navigate",
+    "description": "Go to table B"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.5,
+      -3.203098773956299,
+      90
+    ],
+    "actual": [
+      -3.503056049346924,
+      -3.2057766914367676,
+      0.09999998658895493
+    ],
+    "position_error_m": 0.0040633335628562,
+    "yaw_error_deg": 0.0018256166088121972
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.050006628036499,
+      -2.15,
+      90
+    ],
+    "actual": [
+      -3.054428815841675,
+      -2.1561405658721924,
+      0.09999998658895493
+    ],
+    "position_error_m": 0.007567185356192901,
+    "yaw_error_deg": 0.0018256166088121972
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.050006628036499,
+      -2.15,
+      90
+    ],
+    "actual": [
+      -3.0544261932373047,
+      -2.1561405658721924,
+      0.09999998658895493
+    ],
+    "position_error_m": 0.0075656530316230665,
+    "yaw_error_deg": 0.0018256166088121972
+  },
+  {
+    "event": "action_success",
+    "action_id": "a001",
+    "skill": "navigate"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a002",
+    "skill": "pick",
+    "description": "Pick up the water beaker"
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "graduated_cylinder",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "graduated_cylinder",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_grasp",
+    "object": "graduated_cylinder",
+    "method": "fixed physics joint after pregrasp alignment; illustrative finger closure; no teleport"
+  },
+  {
+    "event": "pick_success",
+    "object": "graduated_cylinder",
+    "rise_m": 0.09996592998504639,
+    "position": [
+      -3.050109624862671,
+      -1.5001235008239746,
+      1.1249659061431885
+    ]
+  },
+  {
+    "event": "action_success",
+    "action_id": "a002",
+    "skill": "pick"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a003",
+    "skill": "navigate",
+    "description": "Go to table A"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.05270334329656,
+      -2.506080484217245,
+      90.00180146816504
+    ],
+    "actual": [
+      -3.0527143478393555,
+      -2.4998667240142822,
+      0.10000000149011612
+    ],
+    "position_error_m": 0.006213769947454122,
+    "yaw_error_deg": -0.0010094016997754807
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.0527143478393555,
+      -2.4998667240142822,
+      -90
+    ],
+    "actual": [
+      -3.0561816692352295,
+      -2.4964635372161865,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.004858394595441859,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.75,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -2.7545652389526367,
+      -3.3932268619537354,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.008168035607686103,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.75,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -2.7545652389526367,
+      -3.3936574459075928,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.007814691235729159,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "action_success",
+    "action_id": "a003",
+    "skill": "navigate"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a004",
+    "skill": "place",
+    "description": "Set the water beaker down on table A"
+  },
+  {
+    "event": "placement_release",
+    "object": "graduated_cylinder",
+    "target": [
+      -2.75,
+      -4.05,
+      1.025
+    ],
+    "actual": [
+      -2.7499825954437256,
+      -4.050028324127197,
+      1.0290021896362305
+    ]
+  },
+  {
+    "event": "place_success",
+    "object": "graduated_cylinder",
+    "position": [
+      -2.7499942779541016,
+      -4.0500168800354,
+      1.024999976158142
+    ],
+    "error_m": 1.7823523019382207e-05,
+    "upright": 0.9999999999986942
+  },
+  {
+    "event": "action_success",
+    "action_id": "a004",
+    "skill": "place"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a005",
+    "skill": "navigate",
+    "description": "Go to table B"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.752847671508789,
+      -3.0439442634582523,
+      -90.0
+    ],
+    "actual": [
+      -2.752847671508789,
+      -3.050384521484375,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.006440258026122692,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.752847671508789,
+      -3.050384521484375,
+      90
+    ],
+    "actual": [
+      -2.7560322284698486,
+      -3.054694175720215,
+      0.09999998658895493
+    ],
+    "position_error_m": 0.0053585933481395355,
+    "yaw_error_deg": 0.0018256166088121972
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.549999952316284,
+      -2.15,
+      90
+    ],
+    "actual": [
+      -2.5543911457061768,
+      -2.1575944423675537,
+      0.09999998658895493
+    ],
+    "position_error_m": 0.008772578541200554,
+    "yaw_error_deg": 0.0018256166088121972
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.549999952316284,
+      -2.15,
+      90
+    ],
+    "actual": [
+      -2.5543911457061768,
+      -2.1575944423675537,
+      0.09999998658895493
+    ],
+    "position_error_m": 0.008772578541200554,
+    "yaw_error_deg": 0.0018256166088121972
+  },
+  {
+    "event": "action_success",
+    "action_id": "a005",
+    "skill": "navigate"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a006",
+    "skill": "pick",
+    "description": "Pick up the salt container"
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "salt_jar",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "salt_jar",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_grasp",
+    "object": "salt_jar",
+    "method": "fixed physics joint after pregrasp alignment; illustrative finger closure; no teleport"
+  },
+  {
+    "event": "pick_success",
+    "object": "salt_jar",
+    "rise_m": 0.15796726942062378,
+    "position": [
+      -2.5500340461730957,
+      -1.4999927282333374,
+      1.0999672412872314
+    ]
+  },
+  {
+    "event": "action_success",
+    "action_id": "a006",
+    "skill": "pick"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a007",
+    "skill": "navigate",
+    "description": "Go to table A"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.5529023319050514,
+      -2.507238721679127,
+      90.00177731987311
+    ],
+    "actual": [
+      -2.552913188934326,
+      -2.4996843338012695,
+      0.10000000149011612
+    ],
+    "position_error_m": 0.007554395679616444,
+    "yaw_error_deg": -0.0002318243312231516
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.552913188934326,
+      -2.4996843338012695,
+      -90
+    ],
+    "actual": [
+      -2.5560197830200195,
+      -2.4956867694854736,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.005062750958934252,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.35,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -2.3544933795928955,
+      -3.391845226287842,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.00931078914283607,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.35,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -2.3544933795928955,
+      -3.3922970294952393,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.008917747179812937,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "action_success",
+    "action_id": "a007",
+    "skill": "navigate"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a008",
+    "skill": "place",
+    "description": "Set the salt container down on table A"
+  },
+  {
+    "event": "placement_release",
+    "object": "salt_jar",
+    "target": [
+      -2.35,
+      -4.05,
+      0.935
+    ],
+    "actual": [
+      -2.3498735427856445,
+      -4.050068378448486,
+      0.9420173764228821
+    ]
+  },
+  {
+    "event": "place_success",
+    "object": "salt_jar",
+    "position": [
+      -2.349907159805298,
+      -4.050075531005859,
+      0.9419999718666077
+    ],
+    "error_m": 0.00700099495556857,
+    "upright": 0.9999999999993745
+  },
+  {
+    "event": "action_success",
+    "action_id": "a008",
+    "skill": "place"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a009",
+    "skill": "pick",
+    "description": "Pick up the weigh container"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.352776527404785,
+      -3.042752885818482,
+      -90.0
+    ],
+    "actual": [
+      -2.352776527404785,
+      -3.049834966659546,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.007082080841064098,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.75,
+      -3.4,
+      -90.0
+    ],
+    "actual": [
+      -3.7460451126098633,
+      -3.3947486877441406,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.006573995335958215,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.75,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -3.7460451126098633,
+      -3.3947486877441406,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.006573995335958215,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "weigh_boat",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "weigh_boat",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_grasp",
+    "object": "weigh_boat",
+    "method": "fixed physics joint after pregrasp alignment; illustrative finger closure; no teleport"
+  },
+  {
+    "event": "pick_success",
+    "object": "weigh_boat",
+    "rise_m": 0.1650223731994629,
+    "position": [
+      -3.745577335357666,
+      -4.054213523864746,
+      1.0775223970413208
+    ]
+  },
+  {
+    "event": "action_success",
+    "action_id": "a009",
+    "skill": "pick"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a010",
+    "skill": "place",
+    "description": "Set the weigh container down on the scale"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -3.752220630645752,
+      -3.046297931671143,
+      -90.0
+    ],
+    "actual": [
+      -3.7522125244140625,
+      -3.0507946014404297,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.004496677075909453,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -4.15,
+      -3.4,
+      -90.0
+    ],
+    "actual": [
+      -4.145942687988281,
+      -3.393825054168701,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.007388622116464869,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -4.15,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -4.145942687988281,
+      -3.3940000534057617,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.007243006274617649,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "placement_release",
+    "object": "weigh_boat",
+    "target": [
+      -4.15,
+      -4.05,
+      0.9725
+    ],
+    "actual": [
+      -4.150006294250488,
+      -4.050006866455078,
+      0.9765066504478455
+    ]
+  },
+  {
+    "event": "place_success",
+    "object": "weigh_boat",
+    "position": [
+      -4.149788856506348,
+      -4.049508571624756,
+      0.9725000262260437
+    ],
+    "error_m": 0.000534867669236601,
+    "upright": 0.9999999999999973
+  },
+  {
+    "event": "action_success",
+    "action_id": "a010",
+    "skill": "place"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a011",
+    "skill": "tare",
+    "description": "Tare the scale with the empty weigh container"
+  },
+  {
+    "event": "action_success",
+    "action_id": "a011",
+    "skill": "tare"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a012",
+    "skill": "pick",
+    "description": "Pick up the salt container"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.349907159805298,
+      -3.4,
+      -90.0
+    ],
+    "actual": [
+      -2.3539812564849854,
+      -3.395563840866089,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.006023103155087342,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.349907159805298,
+      -3.4,
+      -90
+    ],
+    "actual": [
+      -2.3539812564849854,
+      -3.395563840866089,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.006023103155087342,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "salt_jar",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_contact_filter",
+    "object": "salt_jar",
+    "world_collisions_preserved": true
+  },
+  {
+    "event": "assisted_grasp",
+    "object": "salt_jar",
+    "method": "fixed physics joint after pregrasp alignment; illustrative finger closure; no teleport"
+  },
+  {
+    "event": "pick_success",
+    "object": "salt_jar",
+    "rise_m": 0.15796738862991333,
+    "position": [
+      -2.3499202728271484,
+      -4.050071716308594,
+      1.099967360496521
+    ]
+  },
+  {
+    "event": "action_success",
+    "action_id": "a012",
+    "skill": "pick"
+  },
+  {
+    "event": "action_started",
+    "action_id": "a013",
+    "skill": "weigh",
+    "description": "Pour salt slowly onto the scale until it reads 0.5844 g"
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -2.354252338409424,
+      -3.045748853683472,
+      -90.0
+    ],
+    "actual": [
+      -2.354252338409424,
+      -3.0535433292388916,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.007794475555419567,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -4.153144097392789,
+      -3.3245097788480624,
+      -90.0
+    ],
+    "actual": [
+      -4.14877986907959,
+      -3.318087339401245,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.0077649351071187415,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "navigate",
+    "goal": [
+      -4.153144097392789,
+      -3.3245097788480624,
+      -90.0
+    ],
+    "actual": [
+      -4.14877986907959,
+      -3.318793773651123,
+      0.10000000894069672
+    ],
+    "position_error_m": 0.00719160650906097,
+    "yaw_error_deg": 0.0
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": 0.0,
+    "actual_tilt_deg": 0.001764627033780314,
+    "sim_time_s": 644.9999999999721
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -2.5,
+    "actual_tilt_deg": 2.499600787827048,
+    "sim_time_s": 647.4999999999699
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -5.0,
+    "actual_tilt_deg": 4.999667246527875,
+    "sim_time_s": 649.9999999999676
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -7.5,
+    "actual_tilt_deg": 7.4996695710499255,
+    "sim_time_s": 652.4999999999653
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -10.0,
+    "actual_tilt_deg": 9.999676448841507,
+    "sim_time_s": 654.999999999963
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -12.5,
+    "actual_tilt_deg": 12.49968736942932,
+    "sim_time_s": 657.4999999999608
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -15.0,
+    "actual_tilt_deg": 14.999724921033888,
+    "sim_time_s": 659.9999999999585
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -17.5,
+    "actual_tilt_deg": 17.499734783800267,
+    "sim_time_s": 662.4999999999562
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -20.0,
+    "actual_tilt_deg": 19.999708302564105,
+    "sim_time_s": 664.999999999954
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -22.5,
+    "actual_tilt_deg": 22.499710252888534,
+    "sim_time_s": 667.4999999999517
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -25.0,
+    "actual_tilt_deg": 24.99969552122038,
+    "sim_time_s": 669.9999999999494
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -27.5,
+    "actual_tilt_deg": 27.4997222092204,
+    "sim_time_s": 672.4999999999471
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -30.0,
+    "actual_tilt_deg": 29.999736687108914,
+    "sim_time_s": 674.9999999999449
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -32.5,
+    "actual_tilt_deg": 32.49975058808319,
+    "sim_time_s": 677.4999999999426
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -35.0,
+    "actual_tilt_deg": 35.00051768168308,
+    "sim_time_s": 679.9999999999403
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -37.5,
+    "actual_tilt_deg": 37.50053177759297,
+    "sim_time_s": 682.499999999938
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -40.0,
+    "actual_tilt_deg": 40.00051345941533,
+    "sim_time_s": 684.9999999999358
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -42.5,
+    "actual_tilt_deg": 42.50053231618263,
+    "sim_time_s": 687.4999999999335
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -45.0,
+    "actual_tilt_deg": 45.00051529224071,
+    "sim_time_s": 689.9999999999312
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -47.5,
+    "actual_tilt_deg": 47.50050446986606,
+    "sim_time_s": 692.499999999929
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -50.0,
+    "actual_tilt_deg": 50.000497275656215,
+    "sim_time_s": 694.9999999999267
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -52.5,
+    "actual_tilt_deg": 52.50052194087639,
+    "sim_time_s": 697.4999999999244
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -55.0,
+    "actual_tilt_deg": 55.00051271090361,
+    "sim_time_s": 699.9999999999221
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -57.5,
+    "actual_tilt_deg": 57.50050502595555,
+    "sim_time_s": 702.4999999999199
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -60.0,
+    "actual_tilt_deg": 60.00023987241882,
+    "sim_time_s": 707.4999999999153
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -62.5,
+    "actual_tilt_deg": 62.500335447070235,
+    "sim_time_s": 712.4999999999108
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -65.0,
+    "actual_tilt_deg": 64.9983352232875,
+    "sim_time_s": 717.4999999999062
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -67.5,
+    "actual_tilt_deg": 67.49828276338808,
+    "sim_time_s": 722.4999999999017
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -70.0,
+    "actual_tilt_deg": 69.99835259172912,
+    "sim_time_s": 727.4999999998971
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -72.5,
+    "actual_tilt_deg": 72.50056901971648,
+    "sim_time_s": 729.9999999998948
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -75.0,
+    "actual_tilt_deg": 75.00053696595374,
+    "sim_time_s": 732.4999999998926
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -77.5,
+    "actual_tilt_deg": 77.5005047125004,
+    "sim_time_s": 734.9999999998903
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -80.0,
+    "actual_tilt_deg": 80.00053952246198,
+    "sim_time_s": 737.499999999888
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -82.5,
+    "actual_tilt_deg": 82.50051113979873,
+    "sim_time_s": 739.9999999998857
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -85.0,
+    "actual_tilt_deg": 85.00051865149835,
+    "sim_time_s": 742.4999999998835
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -87.5,
+    "actual_tilt_deg": 87.5005375120258,
+    "sim_time_s": 744.9999999998812
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -90.0,
+    "actual_tilt_deg": 90.00054565418293,
+    "sim_time_s": 747.4999999998789
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -92.5,
+    "actual_tilt_deg": 92.50101301437081,
+    "sim_time_s": 749.9999999998766
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -95.0,
+    "actual_tilt_deg": 95.00101890429306,
+    "sim_time_s": 752.4999999998744
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -97.5,
+    "actual_tilt_deg": 97.50105191954918,
+    "sim_time_s": 754.9999999998721
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -100.0,
+    "actual_tilt_deg": 100.00107375843332,
+    "sim_time_s": 757.4999999998698
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -102.5,
+    "actual_tilt_deg": 102.50107375381151,
+    "sim_time_s": 759.9999999998676
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -105.0,
+    "actual_tilt_deg": 105.0010856680674,
+    "sim_time_s": 762.4999999998653
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -107.5,
+    "actual_tilt_deg": 107.50108304903296,
+    "sim_time_s": 765.6249999998624
+  },
+  {
+    "event": "particle_pour_angle",
+    "commanded_deg": -110.0,
+    "actual_tilt_deg": 110.00107932129234,
+    "sim_time_s": 769.374999999859
+  },
+  {
+    "event": "pour_stopped_source_empty",
+    "commanded_deg": -110.0
+  },
+  {
+    "event": "particle_pour_geometry",
+    "aligned": false,
+    "outlet_world_m": [
+      -4.149792369661808,
+      -4.049514028058436,
+      1.0174300403856997
+    ],
+    "receiver_rim_world_m": [
+      -4.1497888563309635,
+      -4.04950857246212,
+      0.9850000262260437
+    ],
+    "source_tilt_deg": 110.00107932129234,
+    "receiver_tilt_deg": 3.91248236030638e-06,
+    "stream_radius_assumption_m": 0.003,
+    "safety_margin_m": 0.003,
+    "physical_spill_validated": false,
+    "model": "vertical virtual stream, zero horizontal velocity",
+    "vertical_drop_m": 0.032430014159972244,
+    "landing_world_m": [
+      -4.149792369661808,
+      -4.049514028058436,
+      0.9850000262257275
+    ],
+    "aperture_plane_projection_world_m": [
+      -4.149792369661808,
+      -4.049514028058436,
+      0.9850000262257275
+    ],
+    "landing_local_xy_m": [
+      -3.389706034207627e-06,
+      -5.533255623147282e-06
+    ],
+    "aperture_clearance_m": 0.01699446674437685,
+    "reasons": [
+      "source_tilt_outside_transfer_range"
+    ],
+    "source": "salt_jar",
+    "destination": "weigh_boat",
+    "overlaps": [],
+    "geometry_passed": false,
+    "collision_check": "conservative boxes from authored colliders, 3 mm clearance"
+  },
+  {
+    "event": "virtual_stream_check_waived",
+    "reasons": [
+      "source_tilt_outside_transfer_range"
+    ],
+    "note": "acceptance uses measured particle capture"
+  },
+  {
+    "event": "sequence_failed",
+    "error": "Traceback (most recent call last):\n  File \"/workspace/phase1/lab_runtime/sequence.py\", line 318, in run_sequence\n    raise RuntimeError(f'Weighing ended at {r:.4f} g ({g[\"counts\"][\"spilled\"]} grains spilled)')\nRuntimeError: Weighing ended at 1.0195 g (0 grains spilled)\n"
+  },
+  {
+    "event": "weigh_corrected",
+    "id": "a013",
+    "skill": "weigh",
+    "description": "Pour salt slowly onto the scale until it reads 0.5844 g",
+    "reading_after_pour_g": 1.0195200000000002,
+    "excess_grains_returned": 25,
+    "reading_g": 0.58752,
+    "grains_in_container": 34,
+    "target_g": 0.5844,
+    "error_fraction": 0.0053388090349076175
+  },
+  {
+    "event": "action_started",
+    "action_id": "a014",
+    "skill": "place",
+    "description": "Set the salt container down on table A"
+  },
+  {
+    "event": "sequence_failed",
+    "error": "Traceback (most recent call last):\n  File \"/workspace/phase1/lab_runtime/sequence.py\", line 312, in run_sequence\n    await c.go_station(c.station, LAB['slots'][slot]); await c.put(obj, LAB['slots'][slot])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/phase1/lab_runtime/robot.py\", line 522, in go_station\n    for x,y in route: await self.navigate(x,y,yaw)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/phase1/lab_runtime/robot.py\", line 197, in navigate\n    await self.frames_wait(1)\n  File \"/workspace/phase1/lab_runtime/robot.py\", line 469, in frames_wait\n    callback()\n  File \"/workspace/phase1/lab_runtime/sequence.py\", line 241, in progress\n    if moved > .02 or tilted: raise RuntimeError(f'{p} was disturbed: moved {moved*1000:.0f} mm, axis z {z[2]:.2f}')\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: graduated_cylinder was disturbed: moved 141 mm, axis z 0.41\n"
+  }
+]

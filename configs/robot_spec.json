@@ -2,13 +2,13 @@
   "schema_version": 1,
   "robot_id": "ridgeback_franka",
   "catalog_verified": true,
-  "asset_loaded": false,
+  "asset_loaded": true,
   "controllers_validated": false,
   "physics_validated": false,
   "asset": {
-    "root": null,
+    "root": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0",
     "root_meaning": "Configured Isaac Sim asset root resolved on target installation",
-    "relative_path": "Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd",
+    "relative_path": "Isaac/Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd",
     "variant": "standard PhysX USD; not Robots_Multiphysics",
     "catalog_counts": {
       "joints": 18,
@@ -20,23 +20,34 @@
   "stage_prim_path": "/World/Robot",
   "start_pose_reference": "configs/robot_start.json",
   "measure_from_loaded_asset": {
-    "articulation_root_path": null,
-    "base_link_path": null,
-    "arm_joint_names": null,
-    "wheel_joint_names": null,
-    "finger_joint_names": null,
-    "end_effector_path": null,
+    "articulation_root_path": "/World/Robot/Asset",
+    "base_link_path": "/World/Robot/Asset/base_link",
+    "arm_joint_names": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7"
+    ],
+    "wheel_joint_names": [],
+    "finger_joint_names": [
+      "panda_finger_joint1",
+      "panda_finger_joint2"
+    ],
+    "end_effector_path": "/World/Robot/Asset/endeffector",
     "footprint_xy_m": null,
     "arm_mount_transform": null,
-    "gripper_max_opening_m": null,
+    "gripper_max_opening_m": 0.08,
     "joint_limits": null,
     "home_joint_positions_rad": null,
     "transport_joint_positions_rad": null,
-    "spawn_height_m": null
+    "spawn_height_m": 0.1
   },
   "control_plan": {
-    "base": "Inspect wheel geometry and joint types before selecting and configuring a mobile-base controller",
-    "arm": "Test joint control first, then configure a 6.2-compatible IK/motion planner with the arm mounting transform",
+    "base": "Native planar x/y/yaw joint drives; no wheel controller. Full prototype uses A* base routes and retains 35 mm waypoint checks.",
+    "arm": "NumPy/SciPy numerical IK from observed USD joint frames and bounded drive interpolation; no general arm collision planner.",
     "gripper": "Inspect finger drives and limits; verify opening, closing and stable grasp",
     "ros2_required_for_first_milestone": false,
     "teleportation_counts_as_navigation": false
@@ -54,5 +65,21 @@
   ],
   "catalog_isaac_sim_version": "6.2.0",
   "target_isaac_sim_version": "6.0.1",
-  "target_catalog_verified": false
+  "target_catalog_verified": false,
+  "runtime_evidence": {
+    "runtime": "Isaac Sim 6.0.1-rc.7 on Brev L40S",
+    "observed": "vessel collection, rod assisted grasp and delivery, NaCl friction pickup and delivery; full workflow in progress",
+    "assisted_objects": [
+      "stirring_rod",
+      "weigh_boat",
+      "nacl_bottle",
+      "water_bottle"
+    ],
+    "physics_validated_scope": "individual trials only; no global physical validation",
+    "planar_joint_names": [
+      "dummy_base_prismatic_x_joint",
+      "dummy_base_prismatic_y_joint",
+      "dummy_base_revolute_z_joint"
+    ]
+  }
 }
