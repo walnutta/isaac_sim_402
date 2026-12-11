@@ -178,7 +178,7 @@ simulated time and 2 h 39 min on the cloud GPU. The safety guard never stopped i
 | 12 | Stir: 4 back-and-forth strokes | 98.7 |
 | 13 | Set the stirring rod down on its rest | 158.2 |
 
-Demo video: `artifacts/video/nacl_mllm_full.mp4` (2 min 4 s; 2,788 frames played at about 10×
+Demo video: `artifacts/video/nacl_mllm_full.mp4` (2 min 4 s; 2,788 frames played at about 11×
 simulated speed). It shows one continuous run from the start
 scene, with the current step and live measurements shown on screen.
 
