@@ -80,7 +80,7 @@ def package_runtime():
         archive.write(ROOT/'plans/collection_plan.json','collection_plan.json')
         archive.write(ROOT/'plans/nacl_plan.json','experiment_plan.json')
         archive.write(ROOT/'configs/lab_layout.json','layout.json')
-        for plan in ('sequence_plan.json','mllm_sequence_plan.json'):
+        for plan in ('sequence_plan.json','mllm_sequence_plan.json','preweighed_plan.json','mllm_preweighed_plan.json'):
             if (ROOT/'plans'/plan).exists():archive.write(ROOT/'plans'/plan,plan)
         archive.write(ROOT/'configs/phase1_collection.json','config.json')
         for path in (ROOT/'assets/glassware').glob('*.usda'):

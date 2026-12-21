@@ -193,6 +193,7 @@ async def run_sequence(plan_path=None, resume=False, start_index=0, start_grams=
     MIX_IN = CYLINDER_INTERIOR if MIX == 'graduated_cylinder' else BEAKER_INTERIOR
     from .workflow import experiment_panel
     folder = Path('/workspace/phase1')
+    (folder / 'history').mkdir(exist_ok=True)   # a fresh workspace has none; the final report goes there
     settings = json.loads((folder / 'config.json').read_text())
     cfg = settings.get('sequence', {}); pour_cfg = settings.get('pour_trial', {}); salt_cfg = settings.get('solution_trial', {})
     plan = json.loads(Path(plan_path).read_text()) if plan_path else baseline_plan()
@@ -338,6 +339,9 @@ async def run_sequence(plan_path=None, resume=False, start_index=0, start_grams=
             (folder / name).write_text(json.dumps(report, indent=2, default=float))
         c.progress_callback = progress
         timeline = omni.timeline.get_timeline_interface()
+        # One 1/24 s timeline frame per app update, as in the recorded run (which ran slower than real
+        # time). Otherwise a fast machine skips frames and the robot moves faster in simulated time.
+        timeline.set_play_every_frame(True)
         if resume:
             for p in list(rest):
                 if c.held == p: rest.pop(p)

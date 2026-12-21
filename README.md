@@ -6,6 +6,39 @@ The hand-authored full plan has 71 primitive actions expanding the proposed 28 w
 
 For the saved session, portable robot assets, exact runtime versions and restart commands, see [restore instructions](docs/restore_session.md). The recovery ZIP includes uncommitted source and simulator evidence; it does not depend on the old instance remaining available.
 
+## Reproduce the recorded NaCl run (pre-weighed, 13 steps)
+
+This reruns the run described in `docs/report.md`: the robot executes the plan Claude wrote (`plans/mllm_preweighed_plan.json`).
+
+**Requirements:** Isaac Sim 6.2.0 (the run used 6.2.0-rc.14, from the Brev Isaac Launchable with the `kit` variant) on an NVIDIA RTX GPU (tested on an L40S). The simulation runs at about 0.13× real time, so a full run takes about 2.5 hours.
+
+**To inspect the scene only:** open `scenes/nacl_preweighed_start.usda` in Isaac Sim (File > Open). It is the start state exported from Isaac Sim: tables A–C, scale, glassware, settled water and salt particles, and the robot. Pressing Play there only runs physics; the robot does not move. The robot's actions come from `lab_runtime/`, as below.
+
+**To run the experiment:**
+
+1. Build the runtime package from the repository: `python scripts/package_project.py --runtime` (creates `dist/lab_runtime.zip`).
+2. Inside the Isaac Sim container, from the repository folder:
+
+   ```bash
+   cp scenes/chemistry_lab_robot_portable.usda /workspace/chemistry_lab_robot.usda
+   mkdir -p /workspace/phase1
+   /isaac-sim/python.sh -m zipfile -e dist/lab_runtime.zip /workspace/phase1
+   ```
+
+   `chemistry_lab_robot_portable.usda` is the base room with the robot embedded, so no internet assets are needed.
+3. Start Isaac Sim (`/isaac-sim/runheadless.sh` on the Launchable; the GUI is at `<instance address>/viewer`). Open **Window > Script Editor** and run:
+
+   ```python
+   LAB_MODE = 'sequence'
+   LAB_PLAN = '/workspace/phase1/mllm_preweighed_plan.json'
+   exec(open('/workspace/phase1/run.py').read())
+   ```
+
+   The code builds the scene, lets the water and salt settle, and runs the 13 actions. Do not press Play/Stop or open another scene during the run. The on-screen panel shows the current step and measurements.
+4. Results: `/workspace/phase1/sequence_report.json` is updated during the run; the final report is also saved as `/workspace/phase1/history/<run id>_sequence_report.json`.
+
+To run the hand-written reference plan instead, use `LAB_PLAN = '/workspace/phase1/preweighed_plan.json'`.
+
 ## Run on the existing Brev machine
 
 From a cloned repository inside the Isaac Sim container:
